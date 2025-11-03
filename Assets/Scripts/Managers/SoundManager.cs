@@ -7,6 +7,9 @@ namespace Managers
     // Only used for music, not SFX
     public class SoundManager : MonoBehaviour
     {
+        private const string VOLUME = "VOLUME";
+        private const string SFX_VOLUME = "SFX_VOLUME";
+        
         public static SoundManager Instance { get; private set; }
 
         [SerializeField] private AudioSource musicSource;
@@ -19,10 +22,10 @@ namespace Managers
 
         private void Start()
         {
-            float volume = PlayerPrefs.GetFloat("VOLUME");
+            float volume = PlayerPrefs.GetFloat(VOLUME);
             SetVolume(volume);
             
-            float sfxVolume = PlayerPrefs.GetFloat("SFX_VOLUME");
+            float sfxVolume = PlayerPrefs.GetFloat(SFX_VOLUME);
             SetSfxVolume(sfxVolume);
         }
 
@@ -35,7 +38,7 @@ namespace Managers
         public void SetVolume(float volume)
         {
             musicSource.volume = volume;   
-            PlayerPrefs.SetFloat("VOLUME", musicSource.volume);
+            PlayerPrefs.SetFloat(VOLUME, musicSource.volume);
         }
  
         public float GetVolume()
@@ -46,7 +49,7 @@ namespace Managers
         public void SetSfxVolume(float sfxVolume)
         {
             sfxSource.volume = sfxVolume;   
-            PlayerPrefs.SetFloat("SFX_VOLUME", sfxSource.volume);
+            PlayerPrefs.SetFloat(SFX_VOLUME, sfxSource.volume);
         }
 
         public float GetSfxVolume()
