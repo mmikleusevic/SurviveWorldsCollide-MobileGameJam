@@ -6,6 +6,8 @@ namespace Managers
 {
     public class GameManager : MonoBehaviour
     {
+        public event Action<bool> OnGameOver;
+        
         public static GameManager Instance { get; private set; }
 
         public Player.Player Player { get; private set; }
@@ -28,6 +30,11 @@ namespace Managers
             Time.timeScale = isPaused ? 0 : 1;
             
             return isPaused;
+        }
+
+        public void GameOver()
+        {
+            //TODO call OnGameOver
         }
     }
 }

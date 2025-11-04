@@ -8,7 +8,6 @@ public class HealthPickup : MonoBehaviour
     {
         if (other.TryGetComponent(out Health health))
         {
-            Debug.Log("Health entered: " + health.name);
             health.Heal(healAmount);
             Destroy(gameObject);
         }
