@@ -11,6 +11,6 @@ public class Wave
 {
     public int waveNumber;
     public float waveTimer;
-    public EnemyInWave[] enemiesInWave;
-    
+    public int enemyCount;
+    public GameObject[] enemyType;
 }

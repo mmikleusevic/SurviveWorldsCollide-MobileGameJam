@@ -2,15 +2,81 @@ using UnityEngine;
 
 public class SpowningEnemyWaves : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private Waves enemyWavesData;
+    private float timeBetweenWaves;
+    private int waveIndex = 0;
+    private bool startNextWave = true;
+
+    [SerializeField] private GameObject barrelEnemyPrefab;
+    [SerializeField] private GameObject robotEnemyPrefab;
+    [SerializeField] private GameObject tankerEnemy;
+    [SerializeField] private GameObject birdEnemy;
+
+    private void Start()
     {
-        
+        if(enemyWavesData.waves.Length == 0) 
+        {
+            Debug.LogError("No waves data found!");
+            return;
+        }
+        else
+        {
+            timeBetweenWaves = enemyWavesData.waves[waveIndex].waveTimer;
+            Debug.Log(timeBetweenWaves);
+
+        }
+
     }
 
-    // Update is called once per frame
-    void Update()
+    private void FixedUpdate()
     {
-        
+
+        if(timeBetweenWaves > 0)
+        {
+            if (startNextWave) {
+                InitializeNextWave();
+            }
+
+            Debug.Log("Time until next wave: " + Mathf.Round(timeBetweenWaves));
+            timeBetweenWaves -= Time.deltaTime;
+        }
+        else {             
+            waveIndex++;
+            if(waveIndex < enemyWavesData.waves.Length)
+            {
+                timeBetweenWaves = enemyWavesData.waves[waveIndex].waveTimer;
+                Debug.Log("New Wave Started! Wave Index: " + waveIndex);
+                startNextWave = true;
+            }
+            else
+            {
+                Debug.Log("All waves completed!");
+            }
+        }
+
     }
+
+    private void InitializeNextWave() {
+        startNextWave = false;
+
+        for(int i = 0; i < enemyWavesData.waves[waveIndex].enemyType.Length; i++) 
+        {
+            InitializeAllEnemysInWave(enemyWavesData.waves[waveIndex].enemyType[i]);
+            ActivateAllEnemysInWave(enemyWavesData.waves[waveIndex].enemyType[i]);
+        }
+    }
+
+    private void InitializeAllEnemysInWave(GameObject enemyPrefab) 
+    {
+        EnemyObjectPooling.Instance.InitializeEnemysPool(enemyPrefab, enemyWavesData.waves[waveIndex].enemyCount);
+    }
+
+    private void ActivateAllEnemysInWave(GameObject enemyPrefab) 
+    {
+        for (int i = 0; i < enemyWavesData.waves[waveIndex].enemyCount; i++)
+        {
+            EnemyObjectPooling.Instance.ActivateEnemy(enemyPrefab);
+        }
+    }
+
 }
