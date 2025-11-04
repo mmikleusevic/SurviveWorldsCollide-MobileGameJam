@@ -6,8 +6,8 @@ public class Health : MonoBehaviour
     [SerializeField] private float maxHealth = 100;
     private float currentHealth;
     [SerializeField] private float experiencePoints;
-    [SerializeField] private GameObject experiencePointPrefab;
-    [SerializeField] private GameObject healPackPrefab;
+    [SerializeField] private ExperiencePickup experiencePickupPrefab;
+    [SerializeField] private HealthPickup healPickupPrefab;
     [SerializeField] private int healPackDropChance = 5; 
     
     private bool isInvincible;
@@ -36,7 +36,7 @@ public class Health : MonoBehaviour
             }
             else
             {
-                SpownPickUp();
+                SpawnPickUp();
                 EnemyObjectPooling.Instance.ReturnEnemyToPool(gameObject);
             }
         }
@@ -48,10 +48,11 @@ public class Health : MonoBehaviour
         int randomChance = Random.Range(0, 100);
         if (randomChance < healPackDropChance)
         {
-            Instantiate(healPackPrefab, transform.position, Quaternion.identity);
+             Instantiate(healPickupPrefab, transform.position, Quaternion.identity);
         }
         else {
-            Instantiate(experiencePointPrefab, transform.position, Quaternion.identity);
+            ExperiencePickup experiencePickup = Instantiate(experiencePickupPrefab, transform.position, Quaternion.identity);
+            experiencePickup.Initialize(experiencePoints);
         }
     }
 
