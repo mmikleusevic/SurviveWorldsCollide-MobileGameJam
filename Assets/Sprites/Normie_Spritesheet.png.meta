@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: 98968e112a247da4f84e538124a22186
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3659822203912561497
+    second: Normie_Spritesheet_0
+  - first:
+      213: -1946099091041221287
+    second: Normie_Spritesheet_1
+  - first:
+      213: 7081230654674628405
+    second: Normie_Spritesheet_2
+  - first:
+      213: 726506045620691226
+    second: Normie_Spritesheet_3
+  - first:
+      213: -3527490976253036733
+    second: Normie_Spritesheet_4
+  - first:
+      213: -2585235728685478133
+    second: Normie_Spritesheet_5
+  - first:
+      213: 5709438722670552900
+    second: Normie_Spritesheet_6
+  - first:
+      213: 345658039273877235
+    second: Normie_Spritesheet_7
+  - first:
+      213: -6439985033033553450
+    second: Normie_Spritesheet_8
+  - first:
+      213: -6449888302971227254
+    second: Normie_Spritesheet_9
+  - first:
+      213: 8018627385074524428
+    second: Normie_Spritesheet_10
+  - first:
+      213: 5304627116234621633
+    second: Normie_Spritesheet_11
+  - first:
+      213: -5212982707801530047
+    second: Normie_Spritesheet_12
+  - first:
+      213: -2845829544000550616
+    second: Normie_Spritesheet_13
+  - first:
+      213: 6415844835553907199
+    second: Normie_Spritesheet_14
+  - first:
+      213: -4948063388122957395
+    second: Normie_Spritesheet_15
+  - first:
+      213: 4977987983088700627
+    second: Normie_Spritesheet_16
+  - first:
+      213: -1772006985609911637
+    second: Normie_Spritesheet_17
+  - first:
+      213: 662008652795977892
+    second: Normie_Spritesheet_18
+  - first:
+      213: 854751357050372583
+    second: Normie_Spritesheet_19
+  - first:
+      213: -4528828822215382868
+    second: Normie_Spritesheet_20
+  - first:
+      213: 3464923851367455045
+    second: Normie_Spritesheet_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 47
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Normie_Spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 139
+        width: 13
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 953ab4567ec4ac230800000000000000
+      internalID: 3659822203912561497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 139
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95507c400311ef4e0800000000000000
+      internalID: -1946099091041221287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 139
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53fec7033c5954260800000000000000
+      internalID: 7081230654674628405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 139
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1125683661151a00800000000000000
+      internalID: 726506045620691226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 139
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 347ba0485a5db0fc0800000000000000
+      internalID: -3527490976253036733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 105
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0fcd0b4dc56f1cd0800000000000000
+      internalID: -2585235728685478133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 105
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44763a3b4400c3f40800000000000000
+      internalID: 5709438722670552900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 105
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fe6da4c7260cc400800000000000000
+      internalID: 345658039273877235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 105
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d9e333abb390a6a0800000000000000
+      internalID: -6439985033033553450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 105
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a83f37ce2c46d76a0800000000000000
+      internalID: -6449888302971227254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 71
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0126994f13e74f60800000000000000
+      internalID: 8018627385074524428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 71
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2c111d142dd9940800000000000000
+      internalID: 5304627116234621633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 71
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1416c39c8d3c7a7b0800000000000000
+      internalID: -5212982707801530047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 71
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 829098a8b159188d0800000000000000
+      internalID: -2845829544000550616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 71
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff11735a2e8a90950800000000000000
+      internalID: 6415844835553907199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 37
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9b0d08092f45bb0800000000000000
+      internalID: -4948063388122957395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 37
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc4a2432bd551540800000000000000
+      internalID: 4977987983088700627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 37
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba2e53bf8019867e0800000000000000
+      internalID: -1772006985609911637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_18
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 37
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a0a32cbc5def2900800000000000000
+      internalID: 662008652795977892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_19
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 37
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e14540a4dfacdb00800000000000000
+      internalID: 854751357050372583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_20
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 3
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca82d435e2e5621c0800000000000000
+      internalID: -4528828822215382868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Normie_Spritesheet_21
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 3
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 549198682e1e51030800000000000000
+      internalID: 3464923851367455045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Normie_Spritesheet_0: 3659822203912561497
+      Normie_Spritesheet_1: -1946099091041221287
+      Normie_Spritesheet_10: 8018627385074524428
+      Normie_Spritesheet_11: 5304627116234621633
+      Normie_Spritesheet_12: -5212982707801530047
+      Normie_Spritesheet_13: -2845829544000550616
+      Normie_Spritesheet_14: 6415844835553907199
+      Normie_Spritesheet_15: -4948063388122957395
+      Normie_Spritesheet_16: 4977987983088700627
+      Normie_Spritesheet_17: -1772006985609911637
+      Normie_Spritesheet_18: 662008652795977892
+      Normie_Spritesheet_19: 854751357050372583
+      Normie_Spritesheet_2: 7081230654674628405
+      Normie_Spritesheet_20: -4528828822215382868
+      Normie_Spritesheet_21: 3464923851367455045
+      Normie_Spritesheet_3: 726506045620691226
+      Normie_Spritesheet_4: -3527490976253036733
+      Normie_Spritesheet_5: -2585235728685478133
+      Normie_Spritesheet_6: 5709438722670552900
+      Normie_Spritesheet_7: 345658039273877235
+      Normie_Spritesheet_8: -6439985033033553450
+      Normie_Spritesheet_9: -6449888302971227254
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
