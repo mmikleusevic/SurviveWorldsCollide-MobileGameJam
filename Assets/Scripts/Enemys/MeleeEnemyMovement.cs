@@ -9,7 +9,8 @@ public class MeleeEnemyMovement : MonoBehaviour
 
     private void Start()
     {
-        target = GameObject.FindGameObjectWithTag("Player").transform;
+        GameObject targetObject = GameObject.FindGameObjectWithTag("Player");
+        if (targetObject) target = targetObject.transform;
     }
 
     private void Update()

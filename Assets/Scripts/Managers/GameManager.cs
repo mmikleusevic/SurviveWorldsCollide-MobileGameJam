@@ -6,7 +6,8 @@ namespace Managers
 {
     public class GameManager : MonoBehaviour
     {
-        public event Action<bool> OnGameOver;
+        public event Action OnWin;
+        public event Action OnLose;
         
         public static GameManager Instance { get; private set; }
 
@@ -32,9 +33,14 @@ namespace Managers
             return isPaused;
         }
 
-        public void GameOver()
+        public void Win()
         {
-            //TODO call OnGameOver
+            OnWin?.Invoke();
+        }
+        
+        public void Lose()
+        {
+            OnLose?.Invoke();
         }
     }
 }

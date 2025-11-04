@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4704487927515833550}
   - component: {fileID: 3403292858110045324}
   m_Layer: 9
-  m_Name: XPPickup
+  m_Name: ExperiencePickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -141,7 +141,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExperiencePickup
   spriteRenderer: {fileID: 6055180650793146206}
-  xpSprites:
+  ExperienceSprites:
   - {fileID: 4460776562680414759, guid: b29314b54baec7e439623096d715f829, type: 3}
   - {fileID: -8173926527183060218, guid: 4ad6c67fefdb04843b89aef833dff9af, type: 3}
   - {fileID: -2077143279574206263, guid: b50fa775f6926ae4dbba73fcfe866ae8, type: 3}
