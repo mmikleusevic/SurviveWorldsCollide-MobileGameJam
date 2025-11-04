@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: 5dd9f416c9c06f64688153640ef73a5a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2292284983496345548
+    second: Tanker_Spritesheet_0
+  - first:
+      213: 8271991207509011937
+    second: Tanker_Spritesheet_1
+  - first:
+      213: 2548527414680335983
+    second: Tanker_Spritesheet_2
+  - first:
+      213: 9056011966023209862
+    second: Tanker_Spritesheet_3
+  - first:
+      213: 6393870125669564498
+    second: Tanker_Spritesheet_4
+  - first:
+      213: -1469327645080541106
+    second: Tanker_Spritesheet_5
+  - first:
+      213: 1484155852405131418
+    second: Tanker_Spritesheet_6
+  - first:
+      213: 705027633188611338
+    second: Tanker_Spritesheet_7
+  - first:
+      213: 6063108077091889431
+    second: Tanker_Spritesheet_8
+  - first:
+      213: 5843981382116730555
+    second: Tanker_Spritesheet_9
+  - first:
+      213: -4770439794920004392
+    second: Tanker_Spritesheet_10
+  - first:
+      213: 982245440350115625
+    second: Tanker_Spritesheet_11
+  - first:
+      213: 7496300452642637155
+    second: Tanker_Spritesheet_12
+  - first:
+      213: -3863677958256989719
+    second: Tanker_Spritesheet_13
+  - first:
+      213: 2173738323706993642
+    second: Tanker_Spritesheet_14
+  - first:
+      213: -4513856568119870240
+    second: Tanker_Spritesheet_15
+  - first:
+      213: 3411979231090024654
+    second: Tanker_Spritesheet_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 119
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438fcbad3fa2030e0800000000000000
+      internalID: -2292284983496345548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 119
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1edaab42d240cc270800000000000000
+      internalID: 8271991207509011937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 119
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66bd545e203e5320800000000000000
+      internalID: 2548527414680335983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 119
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683108cf6ea6dad70800000000000000
+      internalID: 9056011966023209862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 119
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250448cc0079bb850800000000000000
+      internalID: 6393870125669564498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 81
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e482058aa46eb9be0800000000000000
+      internalID: -1469327645080541106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 81
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98cce562e7c89410800000000000000
+      internalID: 1484155852405131418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 81
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05aa01a5e2c8c900800000000000000
+      internalID: 705027633188611338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 81
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7112dd12cac742450800000000000000
+      internalID: 6063108077091889431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 81
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb66013ba1ef91150800000000000000
+      internalID: 5843981382116730555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 43
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4e769084efbcdb0800000000000000
+      internalID: -4770439794920004392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 43
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927d05a1603a1ad00800000000000000
+      internalID: 982245440350115625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 43
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3654d596b85380860800000000000000
+      internalID: 7496300452642637155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 43
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9e59b1e55716ac0800000000000000
+      internalID: -3863677958256989719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 43
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb553b0d7baa2e10800000000000000
+      internalID: 2173738323706993642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 5
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ecb622ed5f8b51c0800000000000000
+      internalID: -4513856568119870240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tanker_Spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 4
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0a1228809c95f20800000000000000
+      internalID: 3411979231090024654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Tanker_Spritesheet_0: -2292284983496345548
+      Tanker_Spritesheet_1: 8271991207509011937
+      Tanker_Spritesheet_10: -4770439794920004392
+      Tanker_Spritesheet_11: 982245440350115625
+      Tanker_Spritesheet_12: 7496300452642637155
+      Tanker_Spritesheet_13: -3863677958256989719
+      Tanker_Spritesheet_14: 2173738323706993642
+      Tanker_Spritesheet_15: -4513856568119870240
+      Tanker_Spritesheet_16: 3411979231090024654
+      Tanker_Spritesheet_2: 2548527414680335983
+      Tanker_Spritesheet_3: 9056011966023209862
+      Tanker_Spritesheet_4: 6393870125669564498
+      Tanker_Spritesheet_5: -1469327645080541106
+      Tanker_Spritesheet_6: 1484155852405131418
+      Tanker_Spritesheet_7: 705027633188611338
+      Tanker_Spritesheet_8: 6063108077091889431
+      Tanker_Spritesheet_9: 5843981382116730555
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
