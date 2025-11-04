@@ -9,6 +9,7 @@ public class MeleeEnemyMovement : MonoBehaviour
 
     private void Update()
     {
+        if (!target) return;
         if (Vector3.Distance(transform.position, target.position) > distanceFromPlayer)
         {
 

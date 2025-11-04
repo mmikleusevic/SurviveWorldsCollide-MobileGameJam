@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Managers;
 using UnityEngine;
 
@@ -6,11 +7,27 @@ namespace Player
 {
     public class Player : MonoBehaviour
     {
-        //[SerializeField] private Health playerHealth;
+        [field: SerializeField] public Health PlayerHealth { get; private set; }
+        [field: SerializeField] public AbilityTracker AbilityTracker { get; private set; }
+        
+        private GameObject shield;
         
         private void Start()
         {
-            //GameManager.Instance.SetPlayer(this);
+            GameManager.Instance.SetPlayer(this);
+            UpgradeManager.Instance.ShowUpgradePanel();
+        }
+
+        public void AddShield(GameObject shieldPrefab)
+        {
+            shield = Instantiate(shieldPrefab, transform.position, transform.rotation, transform);
+            PlayerHealth.GiveInvincibility();
+        }
+
+        public void RemoveShield()
+        {
+            if (!shield) return;
+            Destroy(shield);
         }
     }
 }

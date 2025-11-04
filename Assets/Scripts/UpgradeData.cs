@@ -1,3 +1,4 @@
+using Player;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Upgrades/Upgrade Data")]
@@ -8,6 +9,6 @@ public class UpgradeData : ScriptableObject
     public Sprite icon;
     public float damage;
     public float cooldown;
-    public GameObject prefab;
+    public Ability prefab;
     public int level;
 }

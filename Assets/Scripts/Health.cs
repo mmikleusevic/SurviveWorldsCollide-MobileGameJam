@@ -1,3 +1,4 @@
+using Managers;
 using UnityEngine;
 
 public class Health : MonoBehaviour
@@ -6,12 +7,21 @@ public class Health : MonoBehaviour
     private float currentHealth;
     [SerializeField] private float experiencePoints;
     
+    private bool isInvincible;
+    
     private void Start()
     {
         currentHealth = maxHealth;
     }
     public void TakeDamage(float damage)
     {
+        if (isInvincible)
+        {
+            isInvincible = false;
+            GameManager.Instance.Player.RemoveShield();
+            return;
+        }
+        
         Debug.Log("Taking Damage: " + damage);
         currentHealth -= damage;
         if (currentHealth <= 0)
@@ -30,4 +40,13 @@ public class Health : MonoBehaviour
         }
     }
 
+    public void GiveInvincibility()
+    {
+        isInvincible = true;
+    }
+
+    public void Heal(float healAmount)
+    {
+        currentHealth = Mathf.Clamp(currentHealth + healAmount, 0, maxHealth);
+    }
 }
