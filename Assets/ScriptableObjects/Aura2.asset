@@ -15,4 +15,7 @@ MonoBehaviour:
   upgradeName: Aura
   description: Create an aura around the player that damages anyone who enters it
   icon: {fileID: -5015819438415092520, guid: d9e17d1c2cae24240a044c54513f9a97, type: 3}
+  damage: 20
+  cooldown: 1
+  prefab: {fileID: 281609172613999156, guid: 29bafd5ae52822143bc0849332d3f532, type: 3}
   level: 2

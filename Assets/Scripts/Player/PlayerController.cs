@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -92,6 +93,29 @@ namespace Player
             animator.SetFloat("moveX", lastMovement.x);
             animator.SetFloat("moveY", lastMovement.y);
             animator.SetFloat("speed", movement.magnitude);
+        }
+
+        public void SpeedBoostPickup(float speedMultiplier, float duration)
+        {
+            moveSpeed *= speedMultiplier;
+            StartCoroutine(SpeedBoostStop(speedMultiplier, duration));
+        }
+
+        private IEnumerator SpeedBoostStop(float moveSpeedMultiplier, float duration)
+        {
+            yield return new WaitForSeconds(duration);
+            
+            moveSpeed /= moveSpeedMultiplier;
+        }
+
+        public void GottaGoFast(float moveSpeedMultiplier)
+        {
+            moveSpeed *= moveSpeedMultiplier;
+        }
+        
+        public void GottaGoFastRemove(float moveSpeedMultiplier)
+        {
+            moveSpeed /= moveSpeedMultiplier;
         }
 
         private void FixedUpdate()
