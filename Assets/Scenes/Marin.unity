@@ -1553,7 +1553,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2427007400488885319, guid: 87444a3ef27477446a683994d132d1c6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 87444a3ef27477446a683994d132d1c6, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2353,8 +2353,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc19e7c2d9707a24eb050035ee6ca115, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverUI
-  winSprite: {fileID: -2427007400488885319, guid: 87444a3ef27477446a683994d132d1c6, type: 3}
-  loseSprite: {fileID: -3611887025424122983, guid: 17cc215a8f420f74798034431a027ea2, type: 3}
+  winSprite: {fileID: 21300000, guid: 87444a3ef27477446a683994d132d1c6, type: 3}
+  loseSprite: {fileID: 21300000, guid: 17cc215a8f420f74798034431a027ea2, type: 3}
   gameOverPanel: {fileID: 1214327873}
   gameOverImage: {fileID: 1214327875}
   gameOverText: {fileID: 1148861960}
@@ -1898829,6 +1898829,120 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6118954941446486076}
   m_CullTransparentMesh: 1
+--- !u!1001 &5648246173838663160
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2208863312636614731, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2208863312636614731, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 2208863312636614731, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2208863312636614731, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2208863312636614731, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2208863312636614731, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2208863312636614731, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2208863312636614731, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2208863312636614731, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2208863312636614731, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5996132868757162321, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+      propertyPath: m_Name
+      value: SpeedBoostPickup
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+--- !u!1001 &6080830334408861144
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1198029718032129649, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_Name
+      value: XPPickup
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338083174470112993, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338083174470112993, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338083174470112993, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338083174470112993, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338083174470112993, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338083174470112993, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338083174470112993, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338083174470112993, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338083174470112993, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338083174470112993, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
 --- !u!1 &6118954941446486076
 GameObject:
   m_ObjectHideFlags: 0
@@ -1898930,3 +1899044,5 @@ SceneRoots:
   - {fileID: 1248866052}
   - {fileID: 2421343899629255845}
   - {fileID: 1121375463}
+  - {fileID: 5648246173838663160}
+  - {fileID: 6080830334408861144}

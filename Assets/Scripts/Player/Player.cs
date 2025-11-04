@@ -10,6 +10,7 @@ namespace Player
         [field: SerializeField] public Health PlayerHealth { get; private set; }
         [field: SerializeField] public AbilityTracker AbilityTracker { get; private set; }
         
+        [field: SerializeField] public PlayerController PlayerController { get; private set; }
         private GameObject shield;
         
         private void Start()
