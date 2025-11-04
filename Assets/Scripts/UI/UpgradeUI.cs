@@ -42,7 +42,7 @@ namespace UI
                         abilityComponent.AbilityName == data.upgradeName && 
                         abilityComponent.Level == data.level - 1)
                     {
-                        Destroy(child.gameObject);
+                        abilityComponent.Destroy();
                         break;
                     }
                 }

@@ -8,5 +8,6 @@ namespace Player
         public abstract int Level { get; protected set; }
         
         public abstract void Initialize(UpgradeData upgradeData);
+        public abstract void Destroy();
     }
 }

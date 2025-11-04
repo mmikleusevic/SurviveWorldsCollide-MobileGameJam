@@ -97,16 +97,25 @@ namespace Player
 
         public void SpeedBoostPickup(float speedMultiplier, float duration)
         {
-            float moveSpeedBeforeBoost = moveSpeed;
             moveSpeed *= speedMultiplier;
-            StartCoroutine(SpeedBoostStop(moveSpeedBeforeBoost, duration));
+            StartCoroutine(SpeedBoostStop(speedMultiplier, duration));
         }
 
-        private IEnumerator SpeedBoostStop(float lastMoveSpeed, float duration)
+        private IEnumerator SpeedBoostStop(float moveSpeedMultiplier, float duration)
         {
             yield return new WaitForSeconds(duration);
             
-            moveSpeed = lastMoveSpeed;
+            moveSpeed /= moveSpeedMultiplier;
+        }
+
+        public void GottaGoFast(float moveSpeedMultiplier)
+        {
+            moveSpeed *= moveSpeedMultiplier;
+        }
+        
+        public void GottaGoFastRemove(float moveSpeedMultiplier)
+        {
+            moveSpeed /= moveSpeedMultiplier;
         }
 
         private void FixedUpdate()

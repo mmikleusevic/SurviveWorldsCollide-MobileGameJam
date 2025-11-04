@@ -59,4 +59,9 @@ public class DamageAura : Ability
             nextDamageTime[enemy] = currentTime + tickRate;
         }
     }
+
+    public override void Destroy()
+    {
+        Destroy(gameObject);
+    }
 }
