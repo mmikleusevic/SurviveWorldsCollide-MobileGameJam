@@ -9,6 +9,8 @@ public class RangeEnemyMovement : MonoBehaviour
 
     private void Update()
     {
+        if(!target) return;
+
         if (Vector3.Distance(transform.position, target.position) > distanceFromPlayer) {
 
             transform.position = Vector3.MoveTowards(transform.position, target.transform.position, speed * Time.deltaTime);

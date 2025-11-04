@@ -14,17 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Waves
   waves:
   - waveNumber: 1
-    waveTimer: 30
-    enemiesInWave:
-    - enemyPrefab: {fileID: 6321831423879921275, guid: fe6d93fbbcea3cd4ca8bf073e2229222, type: 3}
-      enemyCount: 4
-      spawnInterval: 2
-      enemyMaxHp: 40
-      enemyXp: 10
-      enemyDamage: 4
-    - enemyPrefab: {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-      enemyCount: 4
-      spawnInterval: 2
-      enemyMaxHp: 20
-      enemyXp: 5
-      enemyDamage: 2
+    waveTimer: 10
+    enemyCount: 3
+    enemyType:
+    - {fileID: 6321831423879921275, guid: fe6d93fbbcea3cd4ca8bf073e2229222, type: 3}
+  - waveNumber: 2
+    waveTimer: 10
+    enemyCount: 2
+    enemyType:
+    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
+    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}

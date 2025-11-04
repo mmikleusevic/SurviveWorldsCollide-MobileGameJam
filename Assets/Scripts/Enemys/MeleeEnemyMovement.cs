@@ -5,10 +5,18 @@ public class MeleeEnemyMovement : MonoBehaviour
     [SerializeField] public float speed = 2f;
     [SerializeField] public float distanceFromPlayer = 0.5f;
     [SerializeField] private Transform target;
-    
+
+
+    private void Start()
+    {
+        target = GameObject.FindGameObjectWithTag("Player").transform;
+    }
 
     private void Update()
     {
+
+        if (!target) return;
+
         if (Vector3.Distance(transform.position, target.position) > distanceFromPlayer)
         {
 
