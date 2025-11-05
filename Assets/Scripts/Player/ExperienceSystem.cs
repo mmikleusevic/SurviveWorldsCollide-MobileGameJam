@@ -1,10 +1,13 @@
 using System;
+using Managers;
 using UnityEngine;
 
 public class ExperienceSystem : MonoBehaviour
 {
     public event Action<int, int> OnExperienceChanged;
     public static ExperienceSystem Instance { get; private set; }
+
+    [SerializeField] private AudioClip levelUpSound;
     
     [SerializeField] private int baseExperienceToLevel = 100;
     [SerializeField] private float xpGrowthRate = 1.5f;
@@ -36,6 +39,8 @@ public class ExperienceSystem : MonoBehaviour
     
     private void LevelUp()
     {
+        SoundManager.Instance.PlaySfx(levelUpSound);
+        
         currentExperience -= experienceToNextLevel;
         currentLevel++;
         experienceToNextLevel = Mathf.RoundToInt(baseExperienceToLevel * Mathf.Pow(xpGrowthRate, currentLevel - 1));

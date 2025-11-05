@@ -1,4 +1,5 @@
 using System;
+using Managers;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -6,6 +7,7 @@ public class ExperiencePickup : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Sprite[] ExperienceSprites;
+    [SerializeField] private AudioClip experienceSound;
     
     private int xpAmount;
 
@@ -18,6 +20,7 @@ public class ExperiencePickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        SoundManager.Instance.PlaySfx(experienceSound);
         ExperienceSystem.Instance.AddExperience(xpAmount);
         Destroy(gameObject);
     }

@@ -20,12 +20,12 @@ namespace Managers
 
         private IEnumerator LoadGameScene()
         {
-            AsyncOperation gameLoad = SceneManager.LoadSceneAsync("Game", LoadSceneMode.Additive);
+            AsyncOperation gameLoad = SceneManager.LoadSceneAsync("Marin", LoadSceneMode.Additive);
             yield return gameLoad;
         
             yield return SceneManager.UnloadSceneAsync("MainMenu");
 
-            SceneManager.SetActiveScene(SceneManager.GetSceneByName("Game"));
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName("Marin"));
         }
     
         public void ReturnToMenu()

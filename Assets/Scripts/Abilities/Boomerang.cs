@@ -14,23 +14,19 @@ public class Boomerang : Ability
     private Player.Player player;
     private Transform currentTarget;
     
-    private Vector2 startPosition;
     private BoomerangState boomerangState;
     private float damage;
-    private float range;
     private float speed;
     private bool returning;
     
     private void Start()
     {
-        startPosition = transform.position;
         player = GameManager.Instance.Player;
     }
     
     public override void Initialize(UpgradeData upgradeData)
     {
         damage = upgradeData.damage;
-        range = upgradeData.range;
         speed = upgradeData.speed;
         Level = upgradeData.level;
         AbilityName = upgradeData.name;
@@ -38,6 +34,7 @@ public class Boomerang : Ability
 
     void Update()
     {
+        Debug.Log(boomerangState);
         switch (boomerangState)
         {
             case BoomerangState.Searching:
@@ -58,6 +55,7 @@ public class Boomerang : Ability
     
     private void FindNewTarget()
     {
+        //TODO fix this
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         if (enemies.Length == 0)
             return;
@@ -85,7 +83,7 @@ public class Boomerang : Ability
         rb.MovePosition(rb.position + dir * (speed * Time.deltaTime));
         
         float dist = Vector2.Distance(rb.position, currentTarget.position);
-        if (dist < 0.1f)
+        if (dist < 0.5f)
         {
             Health enemy = currentTarget.GetComponent<Health>();
             if (enemy) enemy.TakeDamage(damage);
@@ -103,7 +101,7 @@ public class Boomerang : Ability
         rb.MovePosition(rb.position + dir * (speed * Time.deltaTime));
 
         float dist = Vector2.Distance(rb.position, player.transform.position);
-        if (dist < 0.1f)
+        if (dist < 0.5f)
         {
             boomerangState = BoomerangState.Searching;
         }

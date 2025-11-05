@@ -141,3 +141,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthPickup
   healAmount: 20
+  healthSound: {fileID: 8300000, guid: c9ac12e45c4e07b48a747cf3ec60126e, type: 3}

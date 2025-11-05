@@ -259,6 +259,11 @@ MonoBehaviour:
   optionsButton: {fileID: 1082331378}
   quitButton: {fileID: 1521126475}
   optionsPanel: {fileID: 1606017475}
+  quitSound: {fileID: 8300000, guid: a34a03fc3e17c6e4380f2a2859921dec, type: 3}
+  menuMusic:
+  - {fileID: 8300000, guid: 378bbb2d54366f94088c12acd6598fbd, type: 3}
+  - {fileID: 8300000, guid: e54bc2c7577a10847b50f2b8dd176dc3, type: 3}
+  - {fileID: 8300000, guid: 4d70f24228a59c04fa2527142a347996, type: 3}
 --- !u!1 &781065448
 GameObject:
   m_ObjectHideFlags: 0

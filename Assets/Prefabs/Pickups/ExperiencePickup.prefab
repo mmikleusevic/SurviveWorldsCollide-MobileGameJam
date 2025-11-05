@@ -145,3 +145,4 @@ MonoBehaviour:
   - {fileID: 4460776562680414759, guid: b29314b54baec7e439623096d715f829, type: 3}
   - {fileID: -8173926527183060218, guid: 4ad6c67fefdb04843b89aef833dff9af, type: 3}
   - {fileID: -2077143279574206263, guid: b50fa775f6926ae4dbba73fcfe866ae8, type: 3}
+  experienceSound: {fileID: 8300000, guid: 29ba9986d95ccf44c94458515e64def7, type: 3}

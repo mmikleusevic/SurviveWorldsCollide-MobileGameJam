@@ -15,6 +15,8 @@ namespace Managers
         
         private bool isPaused;
         
+        [SerializeField] private AudioClip pauseMusic;
+        
         private void Awake()
         {
             Instance = this;
@@ -28,7 +30,17 @@ namespace Managers
         public bool TogglePause()
         {
             isPaused = !isPaused;
-            Time.timeScale = isPaused ? 0 : 1;
+            
+            if (isPaused)
+            {
+                Time.timeScale = 0;
+                StartCoroutine(SoundManager.Instance.FadeToPauseMusic(pauseMusic));
+            }
+            else
+            {
+                Time.timeScale = 1;
+                StartCoroutine(SoundManager.Instance.FadeToMainMusic());
+            }
             
             return isPaused;
         }

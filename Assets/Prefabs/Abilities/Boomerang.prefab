@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boomerang
   rb: {fileID: 2921020193962972030}
-  rotationSpeed: 90
+  rotationSpeed: 360
 --- !u!50 &2921020193962972030
 Rigidbody2D:
   serializedVersion: 5
