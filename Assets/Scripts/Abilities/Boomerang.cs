@@ -87,7 +87,7 @@ public class Boomerang : Ability
         float dist = Vector2.Distance(rb.position, currentTarget.position);
         if (dist < 0.1f)
         {
-            var enemy = currentTarget.GetComponent<Health>();
+            Health enemy = currentTarget.GetComponent<Health>();
             if (enemy) enemy.TakeDamage(damage);
 
             currentTarget = null;
