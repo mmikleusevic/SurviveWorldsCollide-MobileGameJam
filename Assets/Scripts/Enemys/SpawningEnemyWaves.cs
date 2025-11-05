@@ -26,7 +26,6 @@ public class SpawningEnemyWaves : MonoBehaviour
         }
         
         timeBetweenWaves = enemyWavesData.waves[waveIndex].waveTimer;
-        Debug.Log(timeBetweenWaves);
     }
 
     private void Update()
@@ -35,9 +34,6 @@ public class SpawningEnemyWaves : MonoBehaviour
         {
             if (startNextWave) {
                 SpawnEnemies();
-                ///
-                //TODO: Play wave incoming sound
-                ///
             }
 
             if (timeBetweenWaves < 10)
@@ -75,6 +71,8 @@ public class SpawningEnemyWaves : MonoBehaviour
     private IEnumerator OneByOneSpown() {
         Wave wave = enemyWavesData.waves[waveIndex];
 
+        StartCoroutine(SoundManager.Instance.PlayMusic(wave.waveMusic));
+        
         for (int i = 0; i < wave.enemyCount; i++)
         {
             int index = Random.Range(0, wave.enemyType.Length);

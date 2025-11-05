@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using Extensions;
 using Managers;
 using Player;
 using UnityEngine;
@@ -34,7 +36,6 @@ public class Boomerang : Ability
 
     void Update()
     {
-        Debug.Log(boomerangState);
         switch (boomerangState)
         {
             case BoomerangState.Searching:
@@ -55,9 +56,8 @@ public class Boomerang : Ability
     
     private void FindNewTarget()
     {
-        //TODO fix this
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        if (enemies.Length == 0)
+        List<GameObject> enemies = EnemyManager.GetActiveEnemies();
+        if (enemies.Count == 0)
             return;
 
         GameObject nearest = enemies
@@ -85,7 +85,7 @@ public class Boomerang : Ability
         float dist = Vector2.Distance(rb.position, currentTarget.position);
         if (dist < 0.5f)
         {
-            Health enemy = currentTarget.GetComponent<Health>();
+            EnemyHealth enemy = currentTarget.GetComponent<EnemyHealth>();
             if (enemy) enemy.TakeDamage(damage);
 
             currentTarget = null;

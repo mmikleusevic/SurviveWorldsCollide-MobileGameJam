@@ -26,23 +26,43 @@ public class GameOverUI : MonoBehaviour
     {
         GameManager.Instance.OnWin += OnWin;
         GameManager.Instance.OnLose += OnLose;
+        restartButton.onClick.AddListener(LoadGame);
+        backToMainMenuButton.onClick.AddListener(BackToMainMenu);
     }
 
     private void OnDisable()
     {
         GameManager.Instance.OnWin -= OnWin;
         GameManager.Instance.OnLose -= OnLose;
+        restartButton.onClick.RemoveListener(LoadGame);
+        backToMainMenuButton.onClick.RemoveListener(BackToMainMenu);
     }
 
     private void OnWin()
     {
+        gameOverPanel.SetActive(true);
+        
         gameOverImage.sprite = winSprite;
         gameOverText.text = "YOU WIN!";
+        gameOverText.color = Color.black;
     }
 
     private void OnLose()
     {
+        gameOverPanel.SetActive(true);
+        
         gameOverImage.sprite = loseSprite;
         gameOverText.text = "YOU LOSE!";
+        gameOverText.color = Color.white;
+    }
+
+    private void LoadGame()
+    {
+        LevelManager.Instance.LoadGame();
+    }
+
+    private void BackToMainMenu()
+    {
+        LevelManager.Instance.ReturnToMenu();
     }
 }

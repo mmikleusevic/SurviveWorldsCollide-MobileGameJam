@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using DefaultNamespace;
 using Managers;
 using UnityEngine;
 
@@ -7,7 +8,7 @@ namespace Player
 {
     public class Player : MonoBehaviour
     {
-        [field: SerializeField] public Health PlayerHealth { get; private set; }
+        [field: SerializeField] public PlayerHealth PlayerHealth { get; private set; }
         [field: SerializeField] public AbilityTracker AbilityTracker { get; private set; }
         
         [field: SerializeField] public PlayerController PlayerController { get; private set; }

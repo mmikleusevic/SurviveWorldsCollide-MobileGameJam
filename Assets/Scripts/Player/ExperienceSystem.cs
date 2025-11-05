@@ -42,10 +42,11 @@ public class ExperienceSystem : MonoBehaviour
         SoundManager.Instance.PlaySfx(levelUpSound);
         
         currentExperience -= experienceToNextLevel;
+        OnExperienceChanged?.Invoke(currentExperience, experienceToNextLevel);
+        
         currentLevel++;
         experienceToNextLevel = Mathf.RoundToInt(baseExperienceToLevel * Mathf.Pow(xpGrowthRate, currentLevel - 1));
         
-        OnExperienceChanged?.Invoke(currentExperience, experienceToNextLevel);
         UpgradeManager.Instance.ShowUpgradePanel();
     }
 }

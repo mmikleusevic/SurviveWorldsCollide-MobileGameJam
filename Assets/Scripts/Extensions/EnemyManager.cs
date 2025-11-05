@@ -82,16 +82,6 @@ namespace Extensions
             }
         }
         
-        public static void ReturnAllEnemiesToPool()
-        {
-            foreach (GameObject enemy in activeEnemies)
-            {
-                enemy.ReturnToPool();
-            }
-
-            activeEnemies.Clear();
-        }
-        
         public static List<GameObject> GetActiveEnemies()
         {
             return new List<GameObject>(activeEnemies);

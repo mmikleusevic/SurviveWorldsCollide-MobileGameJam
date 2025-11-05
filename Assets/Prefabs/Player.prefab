@@ -13,13 +13,13 @@ GameObject:
   - component: {fileID: 7767680740312804160}
   - component: {fileID: 318116969438649996}
   - component: {fileID: 8236076211095684088}
+  - component: {fileID: 8277936453419659562}
   - component: {fileID: 4338643040365908911}
-  - component: {fileID: 4412142829691795546}
   - component: {fileID: 9011802287319980041}
   - component: {fileID: 7798020769640076646}
   m_Layer: 8
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -163,6 +163,20 @@ MonoBehaviour:
   moveSpeed: 5
   joystickRadius: 150
   deadZone: 0.2
+--- !u!114 &8277936453419659562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8775325951795725189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1233f2a8d854e67bc938a6ec3b27336, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.PlayerHealth
+  animator: {fileID: 318116969438649996}
+  maxHealth: 100
 --- !u!114 &4338643040365908911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,22 +189,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 546c7d74147c4dfb8f0a6e49db3e5827, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.Player
-  <PlayerHealth>k__BackingField: {fileID: 4412142829691795546}
+  <PlayerHealth>k__BackingField: {fileID: 8277936453419659562}
   <AbilityTracker>k__BackingField: {fileID: 9011802287319980041}
---- !u!114 &4412142829691795546
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8775325951795725189}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1149f162309505742a2898d29d3d55d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
-  experiencePoints: 0
+  <PlayerController>k__BackingField: {fileID: 8236076211095684088}
 --- !u!114 &9011802287319980041
 MonoBehaviour:
   m_ObjectHideFlags: 0

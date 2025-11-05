@@ -47,11 +47,13 @@ namespace Managers
 
         public void Win()
         {
+            Time.timeScale = 0;
             OnWin?.Invoke();
         }
         
         public void Lose()
         {
+            Time.timeScale = 0;
             OnLose?.Invoke();
         }
     }

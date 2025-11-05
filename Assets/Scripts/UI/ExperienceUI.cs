@@ -19,7 +19,6 @@ public class ExperienceUI : MonoBehaviour
     
     private void UpdateBar(int current, int max)
     {
-        Debug.Log($"{current}/{max}");
         experienceFillImage.fillAmount = (float)current / max;
     }
 }

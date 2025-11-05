@@ -1,3 +1,4 @@
+using DefaultNamespace;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -6,12 +7,10 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        
-        if(other.gameObject.TryGetComponent(out Health health))
+        if (other.gameObject.TryGetComponent(out PlayerHealth health))
         {
             health.TakeDamage(damage);
             gameObject.SetActive(false);
         }
     }
-
 }

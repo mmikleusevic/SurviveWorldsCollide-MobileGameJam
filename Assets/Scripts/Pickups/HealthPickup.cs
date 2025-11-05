@@ -1,4 +1,5 @@
 using System;
+using DefaultNamespace;
 using Managers;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ public class HealthPickup : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.TryGetComponent(out Health health))
+        if (other.TryGetComponent(out PlayerHealth health))
         {
             SoundManager.Instance.PlaySfx(healthSound);
             health.Heal(healAmount);

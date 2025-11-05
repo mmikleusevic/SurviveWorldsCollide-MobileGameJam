@@ -20,12 +20,13 @@ namespace Managers
 
         private IEnumerator LoadGameScene()
         {
+            Scene scene = SceneManager.GetActiveScene();
+            
             AsyncOperation gameLoad = SceneManager.LoadSceneAsync("Marin", LoadSceneMode.Additive);
             yield return gameLoad;
-        
-            yield return SceneManager.UnloadSceneAsync("MainMenu");
-
             SceneManager.SetActiveScene(SceneManager.GetSceneByName("Marin"));
+        
+            yield return SceneManager.UnloadSceneAsync(scene);
         }
     
         public void ReturnToMenu()
@@ -35,12 +36,13 @@ namespace Managers
 
         private IEnumerator ReturnToMenuRoutine()
         {
+            Scene scene = SceneManager.GetActiveScene();
+            
             AsyncOperation menuLoad = SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
             yield return menuLoad;
-        
-            yield return SceneManager.UnloadSceneAsync("GameScene");
-
             SceneManager.SetActiveScene(SceneManager.GetSceneByName("MainMenu"));
+        
+            yield return SceneManager.UnloadSceneAsync(scene);
         }
     }
 }

@@ -1,3 +1,4 @@
+using DefaultNamespace;
 using UnityEngine;
 
 public class MeleeEnemyAttack : MonoBehaviour
@@ -8,11 +9,10 @@ public class MeleeEnemyAttack : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        
             if (Time.time >= lastAttackTime + attackSpeed)
             {
-                Health playerHealth = collision.GetComponent<Health>();
-                if (playerHealth != null)
+                PlayerHealth playerHealth = collision.GetComponent<PlayerHealth>();
+                if (playerHealth)
                 {
                     playerHealth.TakeDamage(attackDamage);
                     lastAttackTime = Time.time;

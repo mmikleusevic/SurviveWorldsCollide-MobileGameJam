@@ -11,7 +11,7 @@ public class DamageAura : Ability
     private float damagePerSecond;
     private float tickRate = 1f;
 
-    private readonly Dictionary<Health, float> nextDamageTime = new Dictionary<Health, float>();
+    private readonly Dictionary<EnemyHealth, float> nextDamageTime = new Dictionary<EnemyHealth, float>();
     
     public override void Initialize(UpgradeData upgradeData)
     {
@@ -23,7 +23,7 @@ public class DamageAura : Ability
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.TryGetComponent(out Health enemy))
+        if (other.TryGetComponent(out EnemyHealth enemy))
         {
             if (!nextDamageTime.ContainsKey(enemy)) nextDamageTime.Add(enemy, Time.time + tickRate);
         }
@@ -31,7 +31,7 @@ public class DamageAura : Ability
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.TryGetComponent(out Health enemy))
+        if (other.TryGetComponent(out EnemyHealth enemy))
         {
             nextDamageTime.Remove(enemy);
         }
@@ -41,9 +41,9 @@ public class DamageAura : Ability
     {
         float currentTime = Time.time;
         
-        List<Health> enemies = new List<Health>(nextDamageTime.Keys);
+        List<EnemyHealth> enemies = new List<EnemyHealth>(nextDamageTime.Keys);
 
-        foreach (Health enemy in enemies)
+        foreach (EnemyHealth enemy in enemies)
         {
             if (!enemy)
             {

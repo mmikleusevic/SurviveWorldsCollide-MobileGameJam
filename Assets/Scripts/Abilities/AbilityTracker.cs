@@ -37,6 +37,17 @@ namespace Player
         {
             return ownedAbilities.GetValueOrDefault(upgradeName);
         }
+        
+        public void DisableAllAbilities()
+        {
+            foreach (var entry in ownedAbilities.Values)
+            {
+                if (entry.AbilityObject)
+                {
+                    entry.AbilityObject.SetActive(false);
+                }
+            }
+        }
     }
 }
 

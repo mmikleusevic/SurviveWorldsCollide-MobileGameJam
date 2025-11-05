@@ -3,7 +3,7 @@ using System.Collections;
 using Extensions;
 using UnityEngine;
 
-public class Health : MonoBehaviour
+public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100;
     private float currentHealth;
@@ -27,40 +27,12 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (gameObject.layer == LayerMask.NameToLayer("Player"))
-        {
-            if (isInvincible) {
-                ///
-                //TODO: Najvjv ces tu stavit shield hit sound effect
-                ///
-                isInvincible = false;
-                GameManager.Instance.Player.RemoveShield();
-                return;
-            }
-            ///
-            //TODO: Dodaj enemyHitAudio effekt
-            ///
-        }
-
         currentHealth -= damage;
 
-        if (currentHealth <= 0)
+        if (currentHealth <= 0 && !isEnemyDead)
         {
-            if (gameObject.layer == LayerMask.NameToLayer("Player"))
-            {
-                
-                // Handle player death (e.g., reload scene, show game over screen)
-            }
-            else if (gameObject.layer == LayerMask.NameToLayer("Enemy"))
-            {
-                Debug.Log("Enemy Health Depleted");
-                if (!isEnemyDead)
-                {
-                    isEnemyDead = true;
-                    StartCoroutine(EnemyDead());
-                }
-
-            }
+            isEnemyDead = true;
+            StartCoroutine(EnemyDead());
         }
     }
 
@@ -89,7 +61,6 @@ public class Health : MonoBehaviour
 
     private void SpawnPickUp()
     {
-
         int randomChance = Random.Range(0, 100);
         if (randomChance < healPackDropChance)
         {
@@ -100,15 +71,5 @@ public class Health : MonoBehaviour
             ExperiencePickup experiencePickup = Instantiate(experiencePickupPrefab, transform.position, Quaternion.identity);
             experiencePickup.Initialize(experiencePoints);
         }
-    }
-
-    public void GiveInvincibility()
-    {
-        isInvincible = true;
-    }
-
-    public void Heal(float healAmount)
-    {
-        currentHealth = Mathf.Clamp(currentHealth + healAmount, 0, maxHealth);
     }
 }

@@ -12,8 +12,7 @@ public class Revolve : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("onTriggerEnter");
-        if (other.TryGetComponent(out Health health))
+        if (other.TryGetComponent(out EnemyHealth health))
         {
             health.TakeDamage(rotatingAbility.Damage);
         }
