@@ -12,14 +12,12 @@ namespace UI
         [SerializeField] private Button upgradeButton;
         [SerializeField] private Image iconImage;
         [SerializeField] private TextMeshProUGUI title;
-        [SerializeField] private TextMeshProUGUI level;
         [SerializeField] private TextMeshProUGUI description;
         
         public void Initialize(UpgradeData data, Action<UpgradeData> OnUpgradeSelected)
         {
-            title.text = data.upgradeName;
+            title.text = data.upgradeName + " - Level " + data.level;
             description.text = data.description;
-            level.text = "Level: " + data.level;
             iconImage.sprite = data.icon;
             
             upgradeButton.onClick.AddListener(() =>

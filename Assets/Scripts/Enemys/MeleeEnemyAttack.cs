@@ -9,15 +9,14 @@ public class MeleeEnemyAttack : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-            if (Time.time >= lastAttackTime + attackSpeed)
+        if (Time.time >= lastAttackTime + attackSpeed)
+        {
+            PlayerHealth playerHealth = collision.GetComponent<PlayerHealth>();
+            if (playerHealth)
             {
-                PlayerHealth playerHealth = collision.GetComponent<PlayerHealth>();
-                if (playerHealth)
-                {
-                    playerHealth.TakeDamage(attackDamage);
-                    lastAttackTime = Time.time;
-                }
+                playerHealth.TakeDamage(attackDamage);
+                lastAttackTime = Time.time;
             }
-        
+        }
     }
 }

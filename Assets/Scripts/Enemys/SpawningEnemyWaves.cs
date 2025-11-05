@@ -71,7 +71,7 @@ public class SpawningEnemyWaves : MonoBehaviour
     private IEnumerator OneByOneSpown() {
         Wave wave = enemyWavesData.waves[waveIndex];
 
-        StartCoroutine(SoundManager.Instance.PlayMusic(wave.waveMusic));
+        SoundManager.Instance.PlayMusic(wave.waveMusic);
         
         for (int i = 0; i < wave.enemyCount; i++)
         {

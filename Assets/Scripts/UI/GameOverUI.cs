@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class GameOverUI : MonoBehaviour
 {
+    [SerializeField] private GameObject background;
     [SerializeField] private Sprite winSprite;
     [SerializeField] private Sprite loseSprite;
 
@@ -40,6 +41,7 @@ public class GameOverUI : MonoBehaviour
 
     private void OnWin()
     {
+        background.SetActive(true);
         gameOverPanel.SetActive(true);
         
         gameOverImage.sprite = winSprite;
@@ -49,6 +51,7 @@ public class GameOverUI : MonoBehaviour
 
     private void OnLose()
     {
+        background.SetActive(true);
         gameOverPanel.SetActive(true);
         
         gameOverImage.sprite = loseSprite;

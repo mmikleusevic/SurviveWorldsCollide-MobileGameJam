@@ -34,12 +34,12 @@ namespace Managers
             if (isPaused)
             {
                 Time.timeScale = 0;
-                StartCoroutine(SoundManager.Instance.FadeToPauseMusic(pauseMusic));
+                SoundManager.Instance.PlayPauseMusic(pauseMusic);
             }
             else
             {
                 Time.timeScale = 1;
-                StartCoroutine(SoundManager.Instance.FadeToMainMusic());
+                SoundManager.Instance.PlayMainMusic();
             }
             
             return isPaused;
