@@ -1,7 +1,9 @@
+using Extensions;
+using Managers;
 using TMPro;
 using UnityEngine;
 
-public class SpowningEnemyWaves : MonoBehaviour
+public class SpawningEnemyWaves : MonoBehaviour
 {
     [SerializeField] private Waves enemyWavesData;
     private float timeBetweenWaves;
@@ -21,22 +23,17 @@ public class SpowningEnemyWaves : MonoBehaviour
             Debug.LogError("No waves data found!");
             return;
         }
-        else
-        {
-            timeBetweenWaves = enemyWavesData.waves[waveIndex].waveTimer;
-            Debug.Log(timeBetweenWaves);
-
-        }
-
+        
+        timeBetweenWaves = enemyWavesData.waves[waveIndex].waveTimer;
+        Debug.Log(timeBetweenWaves);
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
-
         if(timeBetweenWaves > 0)
         {
             if (startNextWave) {
-                InitializeNextWave();
+                SpawnEnemies();
             }
 
             if (timeBetweenWaves < 10)
@@ -65,27 +62,32 @@ public class SpowningEnemyWaves : MonoBehaviour
 
     }
 
-    private void InitializeNextWave() {
+    private void SpawnEnemies() {
         startNextWave = false;
 
-        for(int i = 0; i < enemyWavesData.waves[waveIndex].enemyType.Length; i++) 
+        Wave wave = enemyWavesData.waves[waveIndex];
+        
+        for(int i = 0; i < wave.enemyCount; i++) 
         {
-            InitializeAllEnemysInWave(enemyWavesData.waves[waveIndex].enemyType[i]);
-            ActivateAllEnemysInWave(enemyWavesData.waves[waveIndex].enemyType[i]);
+            int index = Random.Range(0, wave.enemyType.Length);
+            GameObject enemyPrefab = wave.enemyType[index];
+
+            GameObject enemy = enemyPrefab.GetPooledEnemy();
+            enemy.transform.position = GetEnemyPosition();
         }
     }
-
-    private void InitializeAllEnemysInWave(GameObject enemyPrefab) 
+    
+    private Vector3 GetEnemyPosition()
     {
-        EnemyObjectPooling.Instance.InitializeEnemysPool(enemyPrefab, enemyWavesData.waves[waveIndex].enemyCount);
-    }
+        Player.Player player = GameManager.Instance.Player;
 
-    private void ActivateAllEnemysInWave(GameObject enemyPrefab) 
-    {
-        for (int i = 0; i < enemyWavesData.waves[waveIndex].enemyCount; i++)
-        {
-            EnemyObjectPooling.Instance.ActivateEnemy(enemyPrefab);
-        }
+        if (!player) return Vector3.zero;
+        
+        Vector3 playerPosition = player.transform.position;
+        float spawnRadius = Random.Range(10, 20);
+        float spownPoint = Random.Range(0, 360);
+        float spawnX = playerPosition.x + spawnRadius * Mathf.Cos(spownPoint * Mathf.Deg2Rad);
+        float spawnY = playerPosition.y + spawnRadius * Mathf.Sin(spownPoint * Mathf.Deg2Rad);
+        return new Vector3(spawnX, spawnY, 0);
     }
-
 }

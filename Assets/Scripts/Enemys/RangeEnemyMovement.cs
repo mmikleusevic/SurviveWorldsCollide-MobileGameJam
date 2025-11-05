@@ -1,3 +1,4 @@
+using Managers;
 using UnityEngine;
 
 public class RangeEnemyMovement : MonoBehaviour
@@ -9,7 +10,7 @@ public class RangeEnemyMovement : MonoBehaviour
 
     private void Start()
     {
-        target = GameObject.FindGameObjectWithTag("Player").transform;
+        target = GameManager.Instance?.Player?.transform;
     }
 
     private void Update()

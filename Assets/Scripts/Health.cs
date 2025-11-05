@@ -1,5 +1,6 @@
 using Managers;
 using System.Collections;
+using Extensions;
 using UnityEngine;
 
 public class Health : MonoBehaviour
@@ -55,34 +56,16 @@ public class Health : MonoBehaviour
     private IEnumerator EnemyDead()
     {
         MeleeEnemyMovement meleeEnemyMovement = GetComponent<MeleeEnemyMovement>();
-        if (meleeEnemyMovement != null)
-        {
-            meleeEnemyMovement.enabled = false;
-        }
+        if (meleeEnemyMovement) meleeEnemyMovement.enabled = false;
 
         RangeEnemyMovement rangeEnemyShooting = GetComponent<RangeEnemyMovement>();
-        if (rangeEnemyShooting != null)
-        {
-            rangeEnemyShooting.enabled = false;
-        }
-
+        if (rangeEnemyShooting) rangeEnemyShooting.enabled = false;
 
         animator.SetTrigger("die");
         SpawnPickUp();
         yield return new WaitForSeconds(0.5f);
 
-        EnemyObjectPooling.Instance.ReturnEnemyToPool(gameObject);
-
-       
-
-        if (meleeEnemyMovement != null)
-        {
-            meleeEnemyMovement.enabled = true;
-        }
-        else
-        {
-            rangeEnemyShooting.enabled = true;
-        }
+        gameObject.ReturnToPool();
     }
 
     private void SpawnPickUp()
