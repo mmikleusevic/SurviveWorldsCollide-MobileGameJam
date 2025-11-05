@@ -5,20 +5,55 @@ using Object = UnityEngine.Object;
 
 namespace Extensions
 {
-    public static class EnemyManager
+    public class EnemyManager : MonoBehaviour
     {
-        private static readonly Dictionary<GameObject, Queue<GameObject>> pools =
-            new Dictionary<GameObject, Queue<GameObject>>();
-        
-        private static readonly Dictionary<GameObject, GameObject> instanceToPrefab =
-            new Dictionary<GameObject, GameObject>();
-        
-        private static GameObject poolParent = new GameObject("EnemyPool");
-        
-        private static readonly List<GameObject> activeEnemies = new List<GameObject>();
-        
-        public static GameObject GetPooledEnemy(this GameObject enemyPrefab, Transform parent = null)
+        public static EnemyManager Instance { get; private set; }
+
+        private readonly Dictionary<GameObject, Queue<GameObject>> pools = new Dictionary<GameObject, Queue<GameObject>>();
+        private readonly Dictionary<GameObject, GameObject> instanceToPrefab = new Dictionary<GameObject, GameObject>();
+        private readonly List<GameObject> activeEnemies = new List<GameObject>();
+        private GameObject poolParent;
+
+        private void Awake()
         {
+            Instance = this;
+
+            if (poolParent) return;
+            
+            poolParent = new GameObject("EnemyPool");
+            poolParent.transform.SetParent(transform);
+        }
+        
+        public void ClearAllPools()
+        {
+            foreach (Queue<GameObject> pool in pools.Values)
+            {
+                while (pool.Count > 0)
+                {
+                    GameObject obj = pool.Dequeue();
+                    if (obj)
+                    {
+                        Destroy(obj);
+                    }
+                }
+            }
+            
+            for (int i = activeEnemies.Count - 1; i >= 0; i--)
+            {
+                if (activeEnemies[i])
+                {
+                    Destroy(activeEnemies[i]);
+                }
+            }
+            
+            pools.Clear();
+            instanceToPrefab.Clear();
+            activeEnemies.Clear();
+        }
+
+        public GameObject GetPooledEnemy(GameObject enemyPrefab, Transform parent = null)
+        {
+            
             if (!pools.TryGetValue(enemyPrefab, out Queue<GameObject> pool))
             {
                 pool = new Queue<GameObject>();
@@ -33,21 +68,20 @@ namespace Extensions
             }
             else
             {
-                enemy = Object.Instantiate(enemyPrefab, enemyPrefab.transform.position, enemyPrefab.transform.rotation);
+                enemy = Instantiate(enemyPrefab, enemyPrefab.transform.position, enemyPrefab.transform.rotation);
                 instanceToPrefab[enemy] = enemyPrefab;
             }
-            
+
             enemy.transform.SetParent(parent);
             activeEnemies.Add(enemy);
-
             return enemy;
         }
-        
-        public static void ReturnToPool(this GameObject enemy)
+
+        public void ReturnToPool(GameObject enemy)
         {
             if (!instanceToPrefab.TryGetValue(enemy, out GameObject prefab))
             {
-                Object.Destroy(enemy);
+                Destroy(enemy);
                 return;
             }
 
@@ -55,7 +89,7 @@ namespace Extensions
             enemy.transform.SetParent(poolParent.transform);
             enemy.transform.position = Vector3.zero;
             enemy.transform.rotation = Quaternion.identity;
-            
+
             if (!pools.TryGetValue(prefab, out Queue<GameObject> pool))
             {
                 pool = new Queue<GameObject>();
@@ -65,26 +99,35 @@ namespace Extensions
             pool.Enqueue(enemy);
             activeEnemies.Remove(enemy);
         }
-        
-        public static void ReturnToPool(this Component component)
-        {
-            component.gameObject.ReturnToPool();
-        }
-        
-        public static void ReturnAllToPool(this Transform parent, params Transform[] exceptions)
-        {
-            for (int i = parent.childCount - 1; i >= 0; i--)
-            {
-                Transform child = parent.GetChild(i);
-                if (exceptions != null && Array.IndexOf(exceptions, child) >= 0) continue;
 
-                child.gameObject.ReturnToPool();
-            }
-        }
-        
-        public static List<GameObject> GetActiveEnemies()
+        public List<GameObject> GetActiveEnemies()
         {
             return new List<GameObject>(activeEnemies);
+        }
+    }
+
+    public static class EnemyManagerExtensions
+    {
+        public static GameObject GetPooledEnemy(this GameObject prefab, Transform parent = null)
+        {
+            if (!EnemyManager.Instance)
+            {
+                Debug.LogError("EnemyManager instance not found in scene!");
+                return null;
+            }
+
+            return EnemyManager.Instance.GetPooledEnemy(prefab, parent);
+        }
+
+        public static void ReturnToPool(this GameObject enemy)
+        {
+            if (!EnemyManager.Instance)
+            {
+                Debug.LogError("EnemyManager instance not found in scene!");
+                return;
+            }
+
+            EnemyManager.Instance.ReturnToPool(enemy);
         }
     }
 }

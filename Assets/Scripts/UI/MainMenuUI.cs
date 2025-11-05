@@ -47,7 +47,7 @@ public class MainMenuUI : MonoBehaviour
     private void PlayGame()
     {
         StopAllCoroutines();
-        LevelManager.Instance.LoadGame();
+        LevelManager.Instance.LoadSceneByName("Marin");
     }
     
     private void OpenOptions()

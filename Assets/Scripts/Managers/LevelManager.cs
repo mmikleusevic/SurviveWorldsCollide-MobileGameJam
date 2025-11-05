@@ -1,4 +1,5 @@
 using System.Collections;
+using Extensions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -13,36 +14,27 @@ namespace Managers
             Instance = this;
         }
 
-        public void LoadGame()
+        public void LoadSceneByName(string sceneName)
         {
-            StartCoroutine(LoadGameScene());
+            StartCoroutine(LoadScene(sceneName));
         }
-
-        private IEnumerator LoadGameScene()
-        {
-            Scene scene = SceneManager.GetActiveScene();
-            
-            AsyncOperation gameLoad = SceneManager.LoadSceneAsync("Marin", LoadSceneMode.Additive);
-            yield return gameLoad;
-            SceneManager.SetActiveScene(SceneManager.GetSceneByName("Marin"));
         
-            yield return SceneManager.UnloadSceneAsync(scene);
-        }
+        private IEnumerator LoadScene(string sceneName)
+        {
+            if (EnemyManager.Instance)
+            {
+                EnemyManager.Instance.ClearAllPools();
+            }
+            
+            Scene currentScene = SceneManager.GetActiveScene();
     
-        public void ReturnToMenu()
-        {
-            StartCoroutine(ReturnToMenuRoutine());
-        }
-
-        private IEnumerator ReturnToMenuRoutine()
-        {
-            Scene scene = SceneManager.GetActiveScene();
+            yield return SceneManager.UnloadSceneAsync(currentScene);
+            AsyncOperation menuLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
             
-            AsyncOperation menuLoad = SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
-            yield return menuLoad;
-            SceneManager.SetActiveScene(SceneManager.GetSceneByName("MainMenu"));
-        
-            yield return SceneManager.UnloadSceneAsync(scene);
+            while (!menuLoad.isDone) yield return null;
+            
+            Scene newScene = SceneManager.GetSceneByName(sceneName);
+            SceneManager.SetActiveScene(newScene);
         }
     }
 }

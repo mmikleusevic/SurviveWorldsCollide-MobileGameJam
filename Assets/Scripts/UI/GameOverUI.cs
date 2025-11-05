@@ -58,11 +58,11 @@ public class GameOverUI : MonoBehaviour
 
     private void LoadGame()
     {
-        LevelManager.Instance.LoadGame();
+        LevelManager.Instance.LoadSceneByName("Marin");
     }
 
     private void BackToMainMenu()
     {
-        LevelManager.Instance.ReturnToMenu();
+        LevelManager.Instance.LoadSceneByName("MainMenu");
     }
 }

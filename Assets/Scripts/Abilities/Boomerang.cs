@@ -56,9 +56,8 @@ public class Boomerang : Ability
     
     private void FindNewTarget()
     {
-        List<GameObject> enemies = EnemyManager.GetActiveEnemies();
-        if (enemies.Count == 0)
-            return;
+        List<GameObject> enemies = EnemyManager.Instance.GetActiveEnemies();
+        if (enemies.Count == 0) return;
 
         GameObject nearest = enemies
             .OrderBy(e => Vector2.Distance(transform.position, e.transform.position))

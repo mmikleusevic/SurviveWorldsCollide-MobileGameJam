@@ -48,6 +48,7 @@ public class PauseUI : MonoBehaviour
 
     private void BackToMainMenu()
     {
-        LevelManager.Instance.ReturnToMenu();
+        GameManager.Instance.TogglePause();
+        LevelManager.Instance.LoadSceneByName("MainMenu");
     }
 }
