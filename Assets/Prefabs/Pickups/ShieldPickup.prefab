@@ -140,3 +140,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea4227fc643f9474e942e5b404a535b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShieldPickup
+  shieldPrefab: {fileID: 8993133681125793863, guid: 2fe474688a46ee040b3490cbf23ae532, type: 3}
+  shieldSound: {fileID: 8300000, guid: 5114be5a295fdb24f938054218e87bb7, type: 3}

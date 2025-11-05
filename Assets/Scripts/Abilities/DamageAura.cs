@@ -10,7 +10,6 @@ public class DamageAura : Ability
     
     private float damagePerSecond;
     private float tickRate = 1f;
-    public LayerMask enemyLayer;
 
     private readonly Dictionary<Health, float> nextDamageTime = new Dictionary<Health, float>();
     

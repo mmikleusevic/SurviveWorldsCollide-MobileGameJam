@@ -15,4 +15,10 @@ MonoBehaviour:
   upgradeName: Revolver
   description: Revolves around the player and damages enemies on impact
   icon: {fileID: -1108336457769115316, guid: 859f03328a9156543b6addf5ad42903f, type: 3}
+  damage: 40
+  cooldown: 0
+  range: 0
+  speed: 180
+  moveSpeedMultiplier: 0
+  prefab: {fileID: 7757761881307945340, guid: 13e42cf706756ed48840caf6ec762312, type: 3}
   level: 2

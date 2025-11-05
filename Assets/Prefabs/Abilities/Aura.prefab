@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8971001787389324298}
   - component: {fileID: 4744048292765930045}
   - component: {fileID: -9005956728931153391}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Aura
   m_TagString: Untagged
   m_Icon: {fileID: 0}

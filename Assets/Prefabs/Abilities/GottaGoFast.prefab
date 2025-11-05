@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7029792054604726532}
   - component: {fileID: 4106870245535812552}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: GottaGoFast
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -9,11 +9,11 @@ public class PauseUI : MonoBehaviour
     [SerializeField] public GameObject pausePanel;
     [SerializeField] private Button pauseButton;
     [SerializeField] private Button resumeButton;
-
     [SerializeField] private Button optionsButton;
     [SerializeField] private OptionsUI options;
-    
     [SerializeField] private Button backToMainMenuButton;
+    [SerializeField] private AudioClip pauseSound;
+    
     private void Awake()
     {
         pausePanel.SetActive(false);

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: e7c69f8fd4490e04aa969465635fde81
+guid: c41a48a7353ea184ea6c437fffceb137
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Karmatic Arcade
+  - Karma
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

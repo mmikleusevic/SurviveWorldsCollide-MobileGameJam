@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Managers;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,6 +10,25 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private Button optionsButton;
     [SerializeField] private Button quitButton;
     [SerializeField] private GameObject optionsPanel;
+
+    [SerializeField] private AudioClip quitSound;
+    [SerializeField] private AudioClip[] menuMusic;
+    
+    private void Start()
+    {
+        StartCoroutine(PlayMusicSequence());
+    }
+
+    private IEnumerator PlayMusicSequence()
+    {
+        foreach (AudioClip clip in menuMusic)
+        {
+            StartCoroutine(SoundManager.Instance.PlayMusic(clip));
+            yield return new WaitForSeconds(clip.length);
+        }
+
+        yield return PlayMusicSequence();
+    }
 
     private void OnEnable()
     {
@@ -26,6 +46,7 @@ public class MainMenuUI : MonoBehaviour
 
     private void PlayGame()
     {
+        StopAllCoroutines();
         LevelManager.Instance.LoadGame();
     }
     
@@ -36,10 +57,18 @@ public class MainMenuUI : MonoBehaviour
 
     private void QuitGame()
     {
-        #if UNITY_EDITOR
+        StartCoroutine(Quit());
+    }
+
+    private IEnumerator Quit()
+    {
+        SoundManager.Instance.PlaySfx(quitSound);
+        
+        yield return new WaitForSeconds(1f);
+#if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
-        #else
+#else
         Application.Quit();
-        #endif
+#endif
     }
 }

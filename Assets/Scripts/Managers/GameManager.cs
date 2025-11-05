@@ -6,13 +6,16 @@ namespace Managers
 {
     public class GameManager : MonoBehaviour
     {
-        public event Action<bool> OnGameOver;
+        public event Action OnWin;
+        public event Action OnLose;
         
         public static GameManager Instance { get; private set; }
 
         public Player.Player Player { get; private set; }
         
         private bool isPaused;
+        
+        [SerializeField] private AudioClip pauseMusic;
         
         private void Awake()
         {
@@ -27,14 +30,29 @@ namespace Managers
         public bool TogglePause()
         {
             isPaused = !isPaused;
-            Time.timeScale = isPaused ? 0 : 1;
+            
+            if (isPaused)
+            {
+                Time.timeScale = 0;
+                StartCoroutine(SoundManager.Instance.FadeToPauseMusic(pauseMusic));
+            }
+            else
+            {
+                Time.timeScale = 1;
+                StartCoroutine(SoundManager.Instance.FadeToMainMusic());
+            }
             
             return isPaused;
         }
 
-        public void GameOver()
+        public void Win()
         {
-            //TODO call OnGameOver
+            OnWin?.Invoke();
+        }
+        
+        public void Lose()
+        {
+            OnLose?.Invoke();
         }
     }
 }

@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 39329b6f53e095e40b2119a56f679cdd
   - enabled: 1
+    path: Assets/Scenes/Marin.unity
+    guid: d99bcec173370f14c8497d545aa12605
+  - enabled: 1
     path: Assets/Scenes/Game.unity
     guid: b092d74b176082745b077ba19e0ffc41
   m_configObjects:

@@ -11,6 +11,8 @@ public class UpgradeData : ScriptableObject
     [Header("Ability Stats")]
     public float damage;
     public float cooldown;
+    public float range;
+    public float speed;
     
     [Header("Player Modifiers")]
     public float moveSpeedMultiplier;

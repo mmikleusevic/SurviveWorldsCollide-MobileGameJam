@@ -24,18 +24,14 @@ public class GameOverUI : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.OnGameOver += OnGameOver;
+        GameManager.Instance.OnWin += OnWin;
+        GameManager.Instance.OnLose += OnLose;
     }
 
     private void OnDisable()
     {
-        GameManager.Instance.OnGameOver -= OnGameOver;
-    }
-
-    private void OnGameOver(bool win)
-    {
-        if (win) OnWin();
-        else OnLose();
+        GameManager.Instance.OnWin -= OnWin;
+        GameManager.Instance.OnLose -= OnLose;
     }
 
     private void OnWin()
