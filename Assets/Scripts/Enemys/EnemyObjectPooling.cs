@@ -181,9 +181,9 @@ public class EnemyObjectPooling : MonoBehaviour
 
     public void ReturnEnemyToPool(GameObject enemy)
     {
-        
+
         enemy.SetActive(false);
-        allPulledEnemys.Remove(enemy);
+        
     }
 
 }

@@ -71,7 +71,7 @@ public class Health : MonoBehaviour
         SpawnPickUp();
         yield return new WaitForSeconds(0.5f);
 
-        EnemyObjectPooling.Instance.ReturnEnemyToPool(gameObject);
+        EnemyObjectPooling.Instance.ReturnEnemyToPool(gameObject); 
 
        
 
