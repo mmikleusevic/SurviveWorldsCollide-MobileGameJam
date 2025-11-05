@@ -4,8 +4,13 @@ public class RangeEnemyMovement : MonoBehaviour
 {
     [SerializeField] public float speed = 2f;
     [SerializeField] public float distanceFromPlayer = 5f;
-    [SerializeField] private Transform target;
+    private Transform target;
 
+
+    private void Start()
+    {
+        target = GameObject.FindGameObjectWithTag("Player").transform;
+    }
 
     private void Update()
     {

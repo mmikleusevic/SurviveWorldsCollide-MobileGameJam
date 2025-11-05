@@ -17,10 +17,10 @@ MonoBehaviour:
     waveTimer: 10
     enemyCount: 3
     enemyType:
-    - {fileID: 6321831423879921275, guid: fe6d93fbbcea3cd4ca8bf073e2229222, type: 3}
+    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
   - waveNumber: 2
     waveTimer: 10
     enemyCount: 2
     enemyType:
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
+    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
+    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}

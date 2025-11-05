@@ -21,6 +21,7 @@ public class ExperiencePickup : MonoBehaviour
         if (other.TryGetComponent(out Player.Player player))
         {
             //TODO use in experience system
+           Debug.Log($"Player gained {xpAmount} XP");
             Destroy(gameObject);
         }
     }

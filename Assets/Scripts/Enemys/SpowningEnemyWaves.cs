@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class SpowningEnemyWaves : MonoBehaviour
@@ -11,6 +12,7 @@ public class SpowningEnemyWaves : MonoBehaviour
     [SerializeField] private GameObject robotEnemyPrefab;
     [SerializeField] private GameObject tankerEnemy;
     [SerializeField] private GameObject birdEnemy;
+    [SerializeField] private TMP_Text waveTimerText;
 
     private void Start()
     {
@@ -37,7 +39,14 @@ public class SpowningEnemyWaves : MonoBehaviour
                 InitializeNextWave();
             }
 
-            Debug.Log("Time until next wave: " + Mathf.Round(timeBetweenWaves));
+            if (timeBetweenWaves < 10)
+            {
+                waveTimerText.text = "Next Wave In: " + Mathf.CeilToInt(timeBetweenWaves).ToString();
+
+            }
+            else {
+                waveTimerText.text = "Incoming wave!";
+            }
             timeBetweenWaves -= Time.deltaTime;
         }
         else {             
@@ -45,12 +54,12 @@ public class SpowningEnemyWaves : MonoBehaviour
             if(waveIndex < enemyWavesData.waves.Length)
             {
                 timeBetweenWaves = enemyWavesData.waves[waveIndex].waveTimer;
-                Debug.Log("New Wave Started! Wave Index: " + waveIndex);
+                
                 startNextWave = true;
             }
             else
             {
-                Debug.Log("All waves completed!");
+                waveTimerText.text = "FINAL WAVE";
             }
         }
 

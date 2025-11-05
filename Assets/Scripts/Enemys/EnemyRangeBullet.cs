@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class EnemyRangeBullet : MonoBehaviour
 {
-    [SerializeField] private GameObject player;
+    private GameObject player;
     [SerializeField] private GameObject enemy;
     private Vector3 direction;
     private Vector3 target;
@@ -12,6 +12,7 @@ public class EnemyRangeBullet : MonoBehaviour
     
     private void OnEnable()
     {        
+        player = GameObject.FindGameObjectWithTag("Player");
         gameObject.transform.position = enemy.transform.position;
         target = player.transform.position;
         direction = (target - transform.position).normalized;

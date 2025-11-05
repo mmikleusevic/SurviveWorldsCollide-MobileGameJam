@@ -40,6 +40,7 @@ public class EnemyObjectPooling : MonoBehaviour
     private int birdEnemyPoolSize;
 
     [SerializeField] private Transform playerPrefab;
+    [SerializeField] List<GameObject> allPulledEnemys = new();
 
 
     private void Awake()
@@ -104,7 +105,7 @@ public class EnemyObjectPooling : MonoBehaviour
                 {
                     pulledTankerEnemys[i].transform.position = SetEnemyPosition();
                     pulledTankerEnemys[i].SetActive(true);
-
+                    allPulledEnemys.Add(enemyType);
                     return;
                 }
 
@@ -112,7 +113,7 @@ public class EnemyObjectPooling : MonoBehaviour
             InitializeEnemysPool(tankerEnemy, pulledTankerEnemys.Count+1);
             pulledTankerEnemys[pulledTankerEnemys.Count - 1].transform.position = SetEnemyPosition();
             pulledTankerEnemys[pulledTankerEnemys.Count - 1].SetActive(true);
-
+            allPulledEnemys.Add(enemyType);
 
         }
         else if (enemyType == barrelEnemy)
@@ -123,14 +124,14 @@ public class EnemyObjectPooling : MonoBehaviour
                 {
                     pulledBarrellEnemys[i].transform.position = SetEnemyPosition();
                     pulledBarrellEnemys[i].SetActive(true);
-                    
+                    allPulledEnemys.Add(enemyType);
                     return;
                 }
             }
             InitializeEnemysPool(barrelEnemy, pulledBarrellEnemys.Count+1);
             pulledBarrellEnemys[pulledBarrellEnemys.Count - 1].transform.position = SetEnemyPosition();
             pulledBarrellEnemys[pulledBarrellEnemys.Count - 1].SetActive(true);
-
+            allPulledEnemys.Add(enemyType);
         }
         else if (enemyType == robotEnemy)
         {
@@ -140,13 +141,14 @@ public class EnemyObjectPooling : MonoBehaviour
                 {
                     pulledRobotEnemys[i].transform.position = SetEnemyPosition();
                     pulledRobotEnemys[i].SetActive(true);
-                    
+                    allPulledEnemys.Add(enemyType);
                     return;
                 }
             }
             InitializeEnemysPool(robotEnemy, pulledRobotEnemys.Count+1);
             pulledRobotEnemys[pulledRobotEnemys.Count - 1].transform.position = SetEnemyPosition();
             pulledRobotEnemys[pulledRobotEnemys.Count - 1].SetActive(true);
+            allPulledEnemys.Add(enemyType);
         }
         else if (enemyType == birdEnemy)
         {
@@ -156,13 +158,14 @@ public class EnemyObjectPooling : MonoBehaviour
                 {
                     pulledBirdEnemys[i].transform.position = SetEnemyPosition();
                     pulledBirdEnemys[i].SetActive(true);
-                    
+                    allPulledEnemys.Add(enemyType);
                     return;
                 }
             }
             InitializeEnemysPool(birdEnemy, pulledBirdEnemys.Count+1);
             pulledBirdEnemys[pulledBirdEnemys.Count - 1].transform.position = SetEnemyPosition();
             pulledBirdEnemys[pulledBirdEnemys.Count - 1].SetActive(true);
+            allPulledEnemys.Add(enemyType);
         }
     }
 
@@ -178,7 +181,9 @@ public class EnemyObjectPooling : MonoBehaviour
 
     public void ReturnEnemyToPool(GameObject enemy)
     {
+        
         enemy.SetActive(false);
-
+        allPulledEnemys.Remove(enemy);
     }
+
 }

@@ -5,7 +5,7 @@ public class RangeEnemyAttack : MonoBehaviour
 {
     [SerializeField] private GameObject bullet;
     [SerializeField] public float shootDistanceFromPlayer = 10f;
-    [SerializeField] private Transform target;
+    private Transform target;
     [SerializeField] private float reloadTime= 4f;
 
     private void OnEnable()
@@ -15,6 +15,8 @@ public class RangeEnemyAttack : MonoBehaviour
 
     private IEnumerator Shoot() {
         
+        target = GameObject.FindGameObjectWithTag("Player").transform;
+
         if (Vector3.Distance(transform.position, target.position) < shootDistanceFromPlayer)
         {
             bullet.SetActive(true);
