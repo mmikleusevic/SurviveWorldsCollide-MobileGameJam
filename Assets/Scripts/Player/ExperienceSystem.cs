@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class ExperienceSystem : MonoBehaviour
 {
-    public event Action<int> OnLevelUp;
     public event Action<int, int> OnExperienceChanged;
     public static ExperienceSystem Instance { get; private set; }
     
@@ -40,8 +39,8 @@ public class ExperienceSystem : MonoBehaviour
         currentExperience -= experienceToNextLevel;
         currentLevel++;
         experienceToNextLevel = Mathf.RoundToInt(baseExperienceToLevel * Mathf.Pow(xpGrowthRate, currentLevel - 1));
-
-        OnLevelUp?.Invoke(currentLevel);
+        
         OnExperienceChanged?.Invoke(currentExperience, experienceToNextLevel);
+        UpgradeManager.Instance.ShowUpgradePanel();
     }
 }

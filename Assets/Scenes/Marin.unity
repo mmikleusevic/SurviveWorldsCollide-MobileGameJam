@@ -2489,7 +2489,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e3380923a40b254c947c9e995cb795f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExperienceSystem
-  baseXPToLevel: 100
+  baseExperienceToLevel: 100
   xpGrowthRate: 1.5
 --- !u!4 &1345221494
 Transform:
@@ -2889,6 +2889,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 335cf37b6318cc44b9914ece48208158, type: 2}
   - {fileID: 11400000, guid: 2adc7fc5ea0206b488249b7e6a54255b, type: 2}
   - {fileID: 11400000, guid: b7452de116b69f64a9bc1e61997bb10e, type: 2}
+  - {fileID: 11400000, guid: 2e31619ed11a2624ea17fc670e48ab3c, type: 2}
+  - {fileID: 11400000, guid: 7b0dbc8de30fc4d47b1bcab6df61c8f8, type: 2}
 --- !u!4 &1756584758
 Transform:
   m_ObjectHideFlags: 0
@@ -3065,7 +3067,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExperienceUI
   experienceFillImage: {fileID: 2081300186}
-  levelText: {fileID: 683457118}
 --- !u!1 &1884047326
 GameObject:
   m_ObjectHideFlags: 0
