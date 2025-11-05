@@ -2888,9 +2888,15 @@ MonoBehaviour:
   allUpgrades:
   - {fileID: 11400000, guid: 335cf37b6318cc44b9914ece48208158, type: 2}
   - {fileID: 11400000, guid: 2adc7fc5ea0206b488249b7e6a54255b, type: 2}
-  - {fileID: 11400000, guid: b7452de116b69f64a9bc1e61997bb10e, type: 2}
   - {fileID: 11400000, guid: 2e31619ed11a2624ea17fc670e48ab3c, type: 2}
   - {fileID: 11400000, guid: 7b0dbc8de30fc4d47b1bcab6df61c8f8, type: 2}
+  - {fileID: 11400000, guid: 1773d171af73f8b4ba1931b1c5bd398e, type: 2}
+  - {fileID: 11400000, guid: b7452de116b69f64a9bc1e61997bb10e, type: 2}
+  - {fileID: 11400000, guid: f3f215e3457504641b8b56cbd841c27d, type: 2}
+  - {fileID: 11400000, guid: c4b73786ebe07b14fb20b9b9195b3062, type: 2}
+  - {fileID: 11400000, guid: 0b9b5591040742e43a3358ec73ca3f20, type: 2}
+  - {fileID: 11400000, guid: 87e6e7853e430714892749ffda172c6d, type: 2}
+  - {fileID: 11400000, guid: 0c11b3f10e0114a43aa640f06024668f, type: 2}
 --- !u!4 &1756584758
 Transform:
   m_ObjectHideFlags: 0
