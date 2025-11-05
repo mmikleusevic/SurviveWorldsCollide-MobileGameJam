@@ -246,7 +246,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -318,3 +318,5 @@ MonoBehaviour:
   healPackDropChance: 5
   isEnemyDead: 0
   animator: {fileID: 5699005451890858033}
+  deathAudio: {fileID: 8300000, guid: 9d6a98ecfe630b542badf1ece5aaaeaa, type: 3}
+  enemyHitAudio: {fileID: 8300000, guid: debc988316976d647976e9e2a7ca42e4, type: 3}

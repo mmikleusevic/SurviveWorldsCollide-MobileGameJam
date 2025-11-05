@@ -11,6 +11,9 @@ public class Wave
 {
     public int waveNumber;
     public float waveTimer;
+    public float spownInterval;
     public int enemyCount;
+
     public GameObject[] enemyType;
+    public AudioClip waveMusic;
 }

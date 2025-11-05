@@ -1,5 +1,6 @@
 using Extensions;
 using Managers;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -34,6 +35,9 @@ public class SpawningEnemyWaves : MonoBehaviour
         {
             if (startNextWave) {
                 SpawnEnemies();
+                ///
+                //TODO: Play wave incoming sound
+                ///
             }
 
             if (timeBetweenWaves < 10)
@@ -64,19 +68,25 @@ public class SpawningEnemyWaves : MonoBehaviour
 
     private void SpawnEnemies() {
         startNextWave = false;
-
-        Wave wave = enemyWavesData.waves[waveIndex];
+        StartCoroutine(OneByOneSpown());
         
-        for(int i = 0; i < wave.enemyCount; i++) 
+    }
+
+    private IEnumerator OneByOneSpown() {
+        Wave wave = enemyWavesData.waves[waveIndex];
+
+        for (int i = 0; i < wave.enemyCount; i++)
         {
             int index = Random.Range(0, wave.enemyType.Length);
             GameObject enemyPrefab = wave.enemyType[index];
 
             GameObject enemy = enemyPrefab.GetPooledEnemy();
             enemy.transform.position = GetEnemyPosition();
+            yield return new WaitForSeconds(wave.spownInterval);
         }
+
     }
-    
+
     private Vector3 GetEnemyPosition()
     {
         Player.Player player = GameManager.Instance.Player;

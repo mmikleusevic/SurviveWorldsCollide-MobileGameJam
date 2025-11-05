@@ -13,23 +13,33 @@ public class Health : MonoBehaviour
     [SerializeField] private int healPackDropChance = 5;
     [SerializeField] private bool isEnemyDead = false;
     [SerializeField] private Animator animator;
+    [SerializeField] private AudioClip deathAudio;
+    [SerializeField] private AudioClip enemyHitAudio;
 
     private bool isInvincible;
 
     private void OnEnable()
     {
         currentHealth = maxHealth;
-        Debug.Log("Health initialized: " + currentHealth);
+        
         isEnemyDead = false;
     }
 
     public void TakeDamage(float damage)
     {
-        if (gameObject.layer == LayerMask.NameToLayer("Player") && isInvincible)
+        if (gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            isInvincible = false;
-            GameManager.Instance.Player.RemoveShield();
-            return;
+            if (isInvincible) {
+                ///
+                //TODO: Najvjv ces tu stavit shield hit sound effect
+                ///
+                isInvincible = false;
+                GameManager.Instance.Player.RemoveShield();
+                return;
+            }
+            ///
+            //TODO: Dodaj enemyHitAudio effekt
+            ///
         }
 
         currentHealth -= damage;
@@ -38,11 +48,12 @@ public class Health : MonoBehaviour
         {
             if (gameObject.layer == LayerMask.NameToLayer("Player"))
             {
-                Debug.Log("Player Died");
+                
                 // Handle player death (e.g., reload scene, show game over screen)
             }
             else if (gameObject.layer == LayerMask.NameToLayer("Enemy"))
             {
+                Debug.Log("Enemy Health Depleted");
                 if (!isEnemyDead)
                 {
                     isEnemyDead = true;
@@ -62,8 +73,16 @@ public class Health : MonoBehaviour
         if (rangeEnemyShooting) rangeEnemyShooting.enabled = false;
 
         animator.SetTrigger("die");
+        
+        ///
+        //TODO: Add sound effect
+        ///
+
         SpawnPickUp();
         yield return new WaitForSeconds(0.5f);
+
+        if(meleeEnemyMovement) meleeEnemyMovement.enabled = true;
+        if(rangeEnemyShooting) rangeEnemyShooting.enabled = true;
 
         gameObject.ReturnToPool();
     }

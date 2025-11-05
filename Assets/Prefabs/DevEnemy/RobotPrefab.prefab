@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5419587133350703776}
   m_Layer: 6
-  m_Name: RangeEnemy
+  m_Name: RobotPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -62,7 +62,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.4, y: 0.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6413721708176815814}
@@ -114,8 +114,8 @@ SpriteRenderer:
   m_SortingLayerID: -49734253
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.9811321, g: 0.27305093, b: 0.27305093, a: 1}
+  m_Sprite: {fileID: 4716185156480801289, guid: b59534856c2ea0441a8ee9eff760fa84, type: 3}
+  m_Color: {r: 0.18396229, g: 0.6303419, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -163,13 +163,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.1875, y: 0.1875}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.2, y: 0.2}
   m_EdgeRadius: 0
 --- !u!114 &7382646278900596078
 MonoBehaviour:
@@ -201,7 +201,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6413721708176815814
 Transform:
   m_ObjectHideFlags: 0
@@ -274,7 +274,8 @@ GameObject:
   - component: {fileID: 7033402543972075244}
   - component: {fileID: 6164692712153513598}
   - component: {fileID: 2714780443340082065}
-  - component: {fileID: 4494486052180307067}
+  - component: {fileID: 262935001119223086}
+  - component: {fileID: 406448464011866213}
   m_Layer: 6
   m_Name: 'RangeEnemyBody '
   m_TagString: Untagged
@@ -344,7 +345,7 @@ SpriteRenderer:
   m_SortingLayerID: -49734253
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 2747690628134850419, guid: a9716c16a44a94eed9b5c90fbf4d9bdd, type: 3}
+  m_Sprite: {fileID: 1831267915049070696, guid: d108c33bb287d9b4993959c5fec7a448, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -412,7 +413,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -420,7 +421,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 0.890625}
+    oldSize: {x: 0.65625, y: 0.65625}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -442,6 +443,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RangeEnemyMovement
   speed: 2
   distanceFromPlayer: 5
+  animator: {fileID: 262935001119223086}
 --- !u!114 &2714780443340082065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -457,7 +459,29 @@ MonoBehaviour:
   bullet: {fileID: 3421354969035781194}
   shootDistanceFromPlayer: 10
   reloadTime: 4
---- !u!114 &4494486052180307067
+--- !u!95 &262935001119223086
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6730968617942481144}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 84e321289d7008441aaca73b9c3c9b9a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &406448464011866213
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -475,3 +499,6 @@ MonoBehaviour:
   healPickupPrefab: {fileID: 3186921665774462274, guid: b7aeda4d5c1c8ca4a91843e77fc3b078, type: 3}
   healPackDropChance: 5
   isEnemyDead: 0
+  animator: {fileID: 262935001119223086}
+  deathAudio: {fileID: 8300000, guid: bd7f4a36c688a8c45a6e1ef37c53e39b, type: 3}
+  enemyHitAudio: {fileID: 8300000, guid: 0c64cf629d72fdc4788d51e277dc00ed, type: 3}

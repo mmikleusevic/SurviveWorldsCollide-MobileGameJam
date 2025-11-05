@@ -15,12 +15,16 @@ MonoBehaviour:
   waves:
   - waveNumber: 1
     waveTimer: 10
-    enemyCount: 3
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-  - waveNumber: 2
-    waveTimer: 10
+    spownInterval: 2
     enemyCount: 2
     enemyType:
+    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
+    waveMusic: {fileID: 8300000, guid: 2735e9649b89dda4b95fe0e09b3ce50f, type: 3}
+  - waveNumber: 2
+    waveTimer: 10
+    spownInterval: 1
+    enemyCount: 22
+    enemyType:
     - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
+    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
+    waveMusic: {fileID: 8300000, guid: 2735e9649b89dda4b95fe0e09b3ce50f, type: 3}

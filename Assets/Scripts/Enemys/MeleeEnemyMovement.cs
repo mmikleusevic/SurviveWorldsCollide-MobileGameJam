@@ -1,3 +1,4 @@
+using Managers;
 using UnityEngine;
 
 public class MeleeEnemyMovement : MonoBehaviour
@@ -11,8 +12,7 @@ public class MeleeEnemyMovement : MonoBehaviour
 
     private void Start()
     {
-       target = GameObject.FindGameObjectWithTag("Player").transform;
-
+        target = GameManager.Instance?.Player?.transform;
     }
     
 

@@ -315,11 +315,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 120508808}
   m_CullTransparentMesh: 1
---- !u!95 &212410536 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 5699005451890858033, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-  m_PrefabInstance: {fileID: 1964659792}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &418802599
 GameObject:
   m_ObjectHideFlags: 0
@@ -1910,7 +1905,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1353916210}
-  - component: {fileID: 1353916209}
   - component: {fileID: 1353916208}
   m_Layer: 0
   m_Name: EnemyWaveManager
@@ -1932,29 +1926,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpowningEnemyWaves
   enemyWavesData: {fileID: 11400000, guid: c02ed4e40d52bad47ae543a0ed0126fc, type: 2}
-  barrelEnemyPrefab: {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-  robotEnemyPrefab: {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-  tankerEnemy: {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
+  barrelEnemyPrefab: {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
+  robotEnemyPrefab: {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
+  tankerEnemy: {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
   birdEnemy: {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
   waveTimerText: {fileID: 590383789}
---- !u!114 &1353916209
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1353916207}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91b4ad989792bff4f8d9d0b8a3dc90a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyObjectPooling
-  tankerEnemy: {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-  barrelEnemy: {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-  robotEnemy: {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-  birdEnemy: {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-  playerPrefab: {fileID: 2596348675535981337}
-  allPulledEnemys: []
 --- !u!4 &1353916210
 Transform:
   m_ObjectHideFlags: 0
@@ -2588,87 +2564,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1947066003}
   m_CullTransparentMesh: 1
---- !u!1001 &1964659792
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2091867977643403561, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: animator
-      value: 
-      objectReference: {fileID: 212410536}
-    - target: {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_Name
-      value: BirdPrefab
-      objectReference: {fileID: 0}
-    - target: {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6507614229809256831, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_Constraints
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6868994625624716833, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 11
-      objectReference: {fileID: 0}
-    - target: {fileID: 6868994625624716833, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6868994625624716833, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6868994625624716833, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6868994625624716833, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6868994625624716833, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6868994625624716833, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6868994625624716833, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6868994625624716833, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6868994625624716833, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7182473500114050581, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: animator
-      value: 
-      objectReference: {fileID: 212410536}
-    - target: {fileID: 8799333090134481805, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8799333090134481805, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-      propertyPath: m_WasSpriteAssigned
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
 --- !u!1 &1977943707
 GameObject:
   m_ObjectHideFlags: 0
@@ -1899295,4 +1899190,3 @@ SceneRoots:
   - {fileID: 5648246173838663160}
   - {fileID: 6080830334408861144}
   - {fileID: 4509888206962377702}
-  - {fileID: 1964659792}

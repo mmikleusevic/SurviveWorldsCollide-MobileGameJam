@@ -1,3 +1,4 @@
+using Managers;
 using System.Collections;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ public class RangeEnemyAttack : MonoBehaviour
 
     private IEnumerator Shoot() {
         
-        target = GameObject.FindGameObjectWithTag("Player").transform;
+        target = GameManager.Instance?.Player?.transform;
 
         if (Vector3.Distance(transform.position, target.position) < shootDistanceFromPlayer)
         {
