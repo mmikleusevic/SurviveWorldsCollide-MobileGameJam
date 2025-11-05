@@ -22,6 +22,7 @@ namespace UI
             
             upgradeButton.onClick.AddListener(() =>
             {
+                SoundManager.Instance.PlayConfirmSound();
                 ApplyUpgrade(data);
                 OnUpgradeSelected(data);
             });

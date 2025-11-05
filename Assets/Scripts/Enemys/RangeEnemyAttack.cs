@@ -1,8 +1,9 @@
+using System;
 using Managers;
 using System.Collections;
 using UnityEngine;
 
-public class RangeEnemyAttack : MonoBehaviour
+public class RangeEnemyAttack : MonoBehaviour, IDisableable
 {
     [SerializeField] private GameObject bullet;
     [SerializeField] public float shootDistanceFromPlayer = 10f;
@@ -12,6 +13,11 @@ public class RangeEnemyAttack : MonoBehaviour
     private void OnEnable()
     {
         StartCoroutine(Shoot());
+    }
+    
+    public void SetEnabled(bool value)
+    {
+        enabled = value;
     }
 
     private IEnumerator Shoot() {

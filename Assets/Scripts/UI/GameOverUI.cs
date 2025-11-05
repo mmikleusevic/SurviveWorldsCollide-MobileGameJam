@@ -61,11 +61,13 @@ public class GameOverUI : MonoBehaviour
 
     private void LoadGame()
     {
+        SoundManager.Instance.PlayConfirmSound();
         LevelManager.Instance.LoadSceneByName("Marin");
     }
 
     private void BackToMainMenu()
     {
+        SoundManager.Instance.PlayConfirmSound();
         LevelManager.Instance.LoadSceneByName("MainMenu");
     }
 }

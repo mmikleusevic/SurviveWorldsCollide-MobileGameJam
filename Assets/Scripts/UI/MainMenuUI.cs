@@ -46,11 +46,13 @@ public class MainMenuUI : MonoBehaviour
 
     private void PlayGame()
     {
+        SoundManager.Instance.PlayConfirmSound();
         LevelManager.Instance.LoadSceneByName("Marin");
     }
     
     private void OpenOptions()
     {
+        SoundManager.Instance.PlayConfirmSound();
         optionsPanel.SetActive(true);
     }
 

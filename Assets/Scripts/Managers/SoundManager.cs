@@ -16,7 +16,8 @@ namespace Managers
         
         [SerializeField] private AudioSource musicSource;
         [SerializeField] private AudioSource sfxSource;
-
+        [SerializeField] private AudioClip[] confirmSounds;
+        
         private AudioClip lastMainMusic;
         private float lastMainMusicTime;
         
@@ -32,6 +33,12 @@ namespace Managers
     
             float sfxVolume = PlayerPrefs.GetFloat(SFX_VOLUME, 1f);
             SetSfxVolume(sfxVolume);
+        }
+
+        public void PlayConfirmSound()
+        {
+            AudioClip confirmClip = confirmSounds[Random.Range(0, confirmSounds.Length)];
+            PlaySfx(confirmClip);
         }
 
         public void PlayMusic(AudioClip clip)

@@ -487,6 +487,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   musicSource: {fileID: 1155593234}
   sfxSource: {fileID: 1155593237}
+  confirmSounds:
+  - {fileID: 8300000, guid: 31340a4a706a17f499442276dbfdb6ce, type: 3}
+  - {fileID: 8300000, guid: dab2160682c03a04fa38b8378c900a51, type: 3}
 --- !u!82 &1155593237
 AudioSource:
   m_ObjectHideFlags: 0

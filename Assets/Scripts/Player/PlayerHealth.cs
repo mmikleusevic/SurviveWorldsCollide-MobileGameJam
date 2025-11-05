@@ -3,6 +3,7 @@ using System.Collections;
 using Managers;
 using Player;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace DefaultNamespace
 {
@@ -12,7 +13,8 @@ namespace DefaultNamespace
         
         [SerializeField] private Animator animator;
         [SerializeField] private AudioClip shieldBreakSound;
-        
+        [SerializeField] private AudioClip[] playerHitSounds;
+        [SerializeField] private AudioClip playerDeadSound;
         [SerializeField] private float maxHealth = 100;
         
         private float currentHealth;
@@ -29,19 +31,22 @@ namespace DefaultNamespace
         {
             if (isInvincible)
             {
-                //TODO: Najvjv ces tu stavit shield hit sound effect
                 isInvincible = false;
                 GameManager.Instance.Player.RemoveShield(shieldBreakSound);
                 return;
             }
-                
-            //TODO: Dodaj enemyHitAudio effekt
+
+            int index = Random.Range(0, playerHitSounds.Length);
+            AudioClip clip = playerHitSounds[index];
+            
+            SoundManager.Instance.PlaySfx(clip);
 
             currentHealth -= damage;
             OnHealthChanged?.Invoke(currentHealth, maxHealth);
             
             if (currentHealth <= 0)
             {
+                SoundManager.Instance.PlaySfx(playerDeadSound);
                 GameManager.Instance.Lose();
             }
         }

@@ -28,6 +28,8 @@ public class EnemyHealth : MonoBehaviour
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
+        
+        SoundManager.Instance.PlaySfx(enemyHitAudio);
 
         if (currentHealth <= 0 && !isEnemyDead)
         {
@@ -38,23 +40,18 @@ public class EnemyHealth : MonoBehaviour
 
     private IEnumerator EnemyDead()
     {
-        MeleeEnemyMovement meleeEnemyMovement = GetComponent<MeleeEnemyMovement>();
-        if (meleeEnemyMovement) meleeEnemyMovement.enabled = false;
-
-        RangeEnemyMovement rangeEnemyShooting = GetComponent<RangeEnemyMovement>();
-        if (rangeEnemyShooting) rangeEnemyShooting.enabled = false;
+        IDisableable[] disablableComponents = GetComponentsInChildren<IDisableable>();
+        foreach (IDisableable disablable in disablableComponents)
+        {
+            disablable.SetEnabled(false);
+        }
 
         animator.SetTrigger("die");
         
-        ///
-        //TODO: Add sound effect
-        ///
+        SoundManager.Instance.PlaySfx(deathAudio);
 
         SpawnPickUp();
         yield return new WaitForSeconds(0.5f);
-
-        if(meleeEnemyMovement) meleeEnemyMovement.enabled = true;
-        if(rangeEnemyShooting) rangeEnemyShooting.enabled = true;
 
         gameObject.ReturnToPool();
     }

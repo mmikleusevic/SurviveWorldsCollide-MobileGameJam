@@ -39,6 +39,7 @@ public class PauseUI : MonoBehaviour
     
     private void TogglePause()
     {
+        SoundManager.Instance.PlayConfirmSound();
         bool isPaused = GameManager.Instance.TogglePause();
         background.SetActive(isPaused);
         pausePanel.SetActive(isPaused);
@@ -46,11 +47,13 @@ public class PauseUI : MonoBehaviour
 
     private void OpenOptions()
     {
+        SoundManager.Instance.PlayConfirmSound();
         options.gameObject.SetActive(true);
     }
 
     private void BackToMainMenu()
     {
+        SoundManager.Instance.PlayConfirmSound();
         GameManager.Instance.TogglePause();
         LevelManager.Instance.LoadSceneByName("MainMenu");
     }

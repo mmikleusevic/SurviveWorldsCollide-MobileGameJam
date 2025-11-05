@@ -262,7 +262,7 @@ MonoBehaviour:
   healPackDropChance: 5
   isEnemyDead: 0
   animator: {fileID: 5699005451890858033}
-  deathAudio: {fileID: 8300000, guid: 2257b1177aa5794479e575523f5fe67b, type: 3}
+  deathAudio: {fileID: 8300000, guid: 0c64cf629d72fdc4788d51e277dc00ed, type: 3}
   enemyHitAudio: {fileID: 8300000, guid: d9db0bfdf05e48e489ef186f931bd6e2, type: 3}
 --- !u!58 &6385105242059419613
 CircleCollider2D:

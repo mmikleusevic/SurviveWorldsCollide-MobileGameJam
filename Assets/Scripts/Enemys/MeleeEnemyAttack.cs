@@ -1,7 +1,7 @@
 using DefaultNamespace;
 using UnityEngine;
 
-public class MeleeEnemyAttack : MonoBehaviour
+public class MeleeEnemyAttack : MonoBehaviour, IDisableable
 {
     [SerializeField] public float attackDamage = 10f;
     [SerializeField] private float attackSpeed = 2f;
@@ -18,5 +18,10 @@ public class MeleeEnemyAttack : MonoBehaviour
                 lastAttackTime = Time.time;
             }
         }
+    }
+    
+    public void SetEnabled(bool value)
+    {
+        enabled = value;
     }
 }

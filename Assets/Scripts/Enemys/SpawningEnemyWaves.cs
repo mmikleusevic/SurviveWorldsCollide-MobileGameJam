@@ -79,6 +79,13 @@ public class SpawningEnemyWaves : MonoBehaviour
             GameObject enemyPrefab = wave.enemyType[index];
 
             GameObject enemy = enemyPrefab.GetPooledEnemy();
+            
+            IDisableable[] disablableComponents = enemy.GetComponentsInChildren<IDisableable>();
+            foreach (IDisableable disablable in disablableComponents)
+            {
+                disablable.SetEnabled(true);
+            }
+            
             enemy.transform.position = GetEnemyPosition();
             yield return new WaitForSeconds(wave.spownInterval);
         }

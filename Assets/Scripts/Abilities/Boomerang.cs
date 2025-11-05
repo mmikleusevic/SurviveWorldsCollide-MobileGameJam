@@ -56,6 +56,8 @@ public class Boomerang : Ability
     
     private void FindNewTarget()
     {
+        if (player) gameObject.transform.position = player.transform.position;
+        
         List<GameObject> enemies = EnemyManager.Instance.GetActiveEnemies();
         if (enemies.Count == 0) return;
 
