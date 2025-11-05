@@ -39,6 +39,12 @@ namespace Managers
             musicSource.clip = clip;
             musicSource.Play();
         }
+
+        public void PlaySoundMuteOther(AudioClip clip)
+        {
+            musicSource.Stop();
+            musicSource.PlayOneShot(clip, 1);
+        }
         
         public void PlayPauseMusic(AudioClip pauseClip)
         {
@@ -51,8 +57,6 @@ namespace Managers
 
         public void PlayMainMusic()
         {
-            lastMainMusic = musicSource.clip;
-            
             musicSource.clip = lastMainMusic;
             musicSource.time = lastMainMusicTime;
             musicSource.Play();

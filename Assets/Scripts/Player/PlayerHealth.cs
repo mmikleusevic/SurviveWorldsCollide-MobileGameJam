@@ -11,6 +11,8 @@ namespace DefaultNamespace
         public event Action<float, float> OnHealthChanged; 
         
         [SerializeField] private Animator animator;
+        [SerializeField] private AudioClip shieldBreakSound;
+        
         [SerializeField] private float maxHealth = 100;
         
         private float currentHealth;
@@ -29,7 +31,7 @@ namespace DefaultNamespace
             {
                 //TODO: Najvjv ces tu stavit shield hit sound effect
                 isInvincible = false;
-                GameManager.Instance.Player.RemoveShield();
+                GameManager.Instance.Player.RemoveShield(shieldBreakSound);
                 return;
             }
                 

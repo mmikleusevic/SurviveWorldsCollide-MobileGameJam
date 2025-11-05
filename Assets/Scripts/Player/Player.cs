@@ -26,8 +26,9 @@ namespace Player
             PlayerHealth.GiveInvincibility();
         }
 
-        public void RemoveShield()
+        public void RemoveShield(AudioClip clip)
         {
+            SoundManager.Instance.PlaySfx(clip);
             if (!shield) return;
             Destroy(shield);
         }

@@ -16,6 +16,8 @@ namespace Managers
         private bool isPaused;
         
         [SerializeField] private AudioClip pauseMusic;
+        [SerializeField] private AudioClip loseSound;
+        [SerializeField] private AudioClip winSound;
         
         private void Awake()
         {
@@ -47,12 +49,14 @@ namespace Managers
 
         public void Win()
         {
+            SoundManager.Instance.PlaySoundMuteOther(winSound);
             Time.timeScale = 0;
             OnWin?.Invoke();
         }
         
         public void Lose()
         {
+            SoundManager.Instance.PlaySoundMuteOther(loseSound);
             Time.timeScale = 0;
             OnLose?.Invoke();
         }

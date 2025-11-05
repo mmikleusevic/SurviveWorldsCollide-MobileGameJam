@@ -287,6 +287,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Managers.GameManager
   pauseMusic: {fileID: 8300000, guid: ee73817fd5f68864ba4f8987d6797cc5, type: 3}
+  loseSound: {fileID: 8300000, guid: bff29a1d79420664cabb69dbe219070b, type: 3}
+  winSound: {fileID: 8300000, guid: fd6f8882bff7b1c4892529085b0935d1, type: 3}
 --- !u!1 &1148051540
 GameObject:
   m_ObjectHideFlags: 0

@@ -1837,7 +1837,7 @@ RectTransform:
   m_Father: {fileID: 1866144268}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0.9643939}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1899519,6 +1899519,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8277936453419659562, guid: 796129642f40b874286cbf2d78453515, type: 3}
+      propertyPath: shieldBreakSound
+      value: 
+      objectReference: {fileID: 8300000, guid: be52d253761612444a94eb0661eba8da, type: 3}
     - target: {fileID: 8775325951795725189, guid: 796129642f40b874286cbf2d78453515, type: 3}
       propertyPath: m_Name
       value: Player
