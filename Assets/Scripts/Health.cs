@@ -7,7 +7,7 @@ public class Health : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100;
     private float currentHealth;
-    [SerializeField] private float experiencePoints = 1;
+    [SerializeField] private int experiencePoints = 1;
     [SerializeField] private ExperiencePickup experiencePickupPrefab;
     [SerializeField] private HealthPickup healPickupPrefab;
     [SerializeField] private int healPackDropChance = 5;
