@@ -1,10 +1,12 @@
+using System;
 using Managers;
 using System.Collections;
+using Extensions;
 using UnityEngine;
 
-public class RangeEnemyAttack : MonoBehaviour
+public class RangeEnemyAttack : MonoBehaviour, IDisableable
 {
-    [SerializeField] private GameObject bullet;
+    [SerializeField] private GameObject bulletPrefab;
     [SerializeField] public float shootDistanceFromPlayer = 10f;
     private Transform target;
     [SerializeField] private float reloadTime= 4f;
@@ -13,17 +15,26 @@ public class RangeEnemyAttack : MonoBehaviour
     {
         StartCoroutine(Shoot());
     }
+    
+    public void SetEnabled(bool value)
+    {
+        enabled = value;
+    }
 
-    private IEnumerator Shoot() {
-        
+    private IEnumerator Shoot()
+    {
         target = GameManager.Instance?.Player?.transform;
 
-        if (Vector3.Distance(transform.position, target.position) < shootDistanceFromPlayer)
+        while (true)
         {
-            bullet.SetActive(true);
-            bullet.transform.GetChild(0).gameObject.SetActive(true);
+            if (target && Vector3.Distance(transform.position, target.position) < shootDistanceFromPlayer)
+            {
+                GameObject bulletObj = bulletPrefab.GetObjectPooled();
+                bulletObj.transform.position = transform.position;
+                bulletObj.GetComponent<EnemyRangeBullet>().enabled = true;
+            }
+
+            yield return new WaitForSeconds(reloadTime);
         }
-        yield return new WaitForSeconds(reloadTime);
-        yield return Shoot();
     }
 }

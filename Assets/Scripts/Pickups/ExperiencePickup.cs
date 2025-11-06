@@ -20,8 +20,9 @@ public class ExperiencePickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        SoundManager.Instance.PlaySfx(experienceSound);
+        int chance = Random.Range(1, 6);
+        if (chance == 1) SoundManager.Instance.PlaySfx(experienceSound);
         ExperienceSystem.Instance.AddExperience(xpAmount);
-        Destroy(gameObject);
+        gameObject.ReturnObjectToPool();
     }
 }

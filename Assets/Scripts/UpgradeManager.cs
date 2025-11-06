@@ -10,15 +10,19 @@ using Random = UnityEngine.Random;
 public class UpgradeManager : MonoBehaviour
 {
     public static UpgradeManager Instance { get; private set; }
-
+    
+    [SerializeField] private GameObject background;
     [SerializeField] private GameObject upgradePanel;
     [SerializeField] private Image backgroundImage;
     [SerializeField] private UpgradeUI upgradePrefab;
     [SerializeField] private List<UpgradeData> allUpgrades;
+   
+    public static bool HasSelectedFirstUpgrade { get; private set; }
     
     private void Awake()
     {
         Instance = this;
+        HasSelectedFirstUpgrade = false; 
     }
 
     public void ShowUpgradePanel()
@@ -35,6 +39,7 @@ public class UpgradeManager : MonoBehaviour
         if (possibleAbilities.Count == 0) return;
         
         Time.timeScale = 0f;
+        background.SetActive(true);
         upgradePanel.SetActive(true);
         backgroundImage.gameObject.SetActive(true);
         
@@ -66,7 +71,10 @@ public class UpgradeManager : MonoBehaviour
     {
         allUpgrades.Remove(upgrade);
         
+        HasSelectedFirstUpgrade = true; 
+        
         Time.timeScale = 1f;
+        background.SetActive(false);
         upgradePanel.SetActive(false);
         backgroundImage.gameObject.SetActive(false);
     }

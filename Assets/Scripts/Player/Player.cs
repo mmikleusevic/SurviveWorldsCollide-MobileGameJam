@@ -13,21 +13,31 @@ namespace Player
         
         [field: SerializeField] public PlayerController PlayerController { get; private set; }
         private GameObject shield;
+
+        [SerializeField] private UpgradeData alphaSpirit;
         
         private void Start()
         {
-            GameManager.Instance.SetPlayer(this);
-            UpgradeManager.Instance.ShowUpgradePanel();
+            Ability newAbility = Instantiate(alphaSpirit.prefab, transform);
+            newAbility.Initialize(alphaSpirit);
+            AbilityTracker.AddAbility(alphaSpirit, newAbility.gameObject);
+            
+            GameManager.Instance.StartGame(this);
         }
 
         public void AddShield(GameObject shieldPrefab)
         {
-            shield = Instantiate(shieldPrefab, transform.position, transform.rotation, transform);
+            if (shield) return;
+            
+            shield = shieldPrefab.GetObjectPooled(transform);
+            shield.transform.position = transform.position;
+            shield.transform.rotation = transform.rotation;
             PlayerHealth.GiveInvincibility();
         }
 
-        public void RemoveShield()
+        public void RemoveShield(AudioClip clip)
         {
+            SoundManager.Instance.PlaySfx(clip);
             if (!shield) return;
             Destroy(shield);
         }

@@ -10,11 +10,7 @@ public class SpawningEnemyWaves : MonoBehaviour
     private float timeBetweenWaves;
     private int waveIndex = 0;
     private bool startNextWave = true;
-
-    [SerializeField] private GameObject barrelEnemyPrefab;
-    [SerializeField] private GameObject robotEnemyPrefab;
-    [SerializeField] private GameObject tankerEnemy;
-    [SerializeField] private GameObject birdEnemy;
+    
     [SerializeField] private TMP_Text waveTimerText;
 
     private void Start()
@@ -30,6 +26,12 @@ public class SpawningEnemyWaves : MonoBehaviour
 
     private void Update()
     {
+        if (!UpgradeManager.HasSelectedFirstUpgrade)
+        {
+            waveTimerText.text = "Select your first upgrade!";
+            return;
+        }
+        
         if(timeBetweenWaves > 0)
         {
             if (startNextWave) {
@@ -64,22 +66,38 @@ public class SpawningEnemyWaves : MonoBehaviour
 
     private void SpawnEnemies() {
         startNextWave = false;
-        StartCoroutine(OneByOneSpown());
         
+        StartCoroutine(OneByOneSpown());
     }
 
-    private IEnumerator OneByOneSpown() {
+    private IEnumerator OneByOneSpown() 
+    {
         Wave wave = enemyWavesData.waves[waveIndex];
 
-        StartCoroutine(SoundManager.Instance.PlayMusic(wave.waveMusic));
+        SoundManager.Instance.PlayMusic(wave.waveMusic);
         
+        if(wave.bossType)
+        {
+            GameObject boss = wave.bossType.GetEnemyPooled();
+            boss.transform.position = GetEnemyPosition();
+            yield return new WaitForSeconds(wave.spownInterval);
+        }
+
         for (int i = 0; i < wave.enemyCount; i++)
         {
             int index = Random.Range(0, wave.enemyType.Length);
             GameObject enemyPrefab = wave.enemyType[index];
 
-            GameObject enemy = enemyPrefab.GetPooledEnemy();
+            GameObject enemy = enemyPrefab.GetEnemyPooled();
+            
             enemy.transform.position = GetEnemyPosition();
+            
+            IDisableable[] disablableComponents = enemy.GetComponentsInChildren<IDisableable>();
+            foreach (IDisableable disablable in disablableComponents)
+            {
+                disablable.SetEnabled(true);
+            }
+            
             yield return new WaitForSeconds(wave.spownInterval);
         }
 
@@ -92,7 +110,7 @@ public class SpawningEnemyWaves : MonoBehaviour
         if (!player) return Vector3.zero;
         
         Vector3 playerPosition = player.transform.position;
-        float spawnRadius = Random.Range(10, 20);
+        float spawnRadius = Random.Range(7, 10);
         float spownPoint = Random.Range(0, 360);
         float spawnX = playerPosition.x + spawnRadius * Mathf.Cos(spownPoint * Mathf.Deg2Rad);
         float spawnY = playerPosition.y + spawnRadius * Mathf.Sin(spownPoint * Mathf.Deg2Rad);

@@ -1,8 +1,10 @@
+using System;
 using Managers;
 using UnityEngine;
 
-public class RangeEnemyMovement : MonoBehaviour
+public class RangeEnemyMovement : MonoBehaviour, IDisableable
 {
+    [SerializeField] private Collider2D enemyCollider;
     [SerializeField] public float speed = 2f;
     [SerializeField] public float distanceFromPlayer = 5f;
     private Transform target;
@@ -15,7 +17,7 @@ public class RangeEnemyMovement : MonoBehaviour
     {
         target = GameManager.Instance?.Player?.transform;
     }
-
+    
     private void Update()
     {
         UpdateSprite();
@@ -26,6 +28,13 @@ public class RangeEnemyMovement : MonoBehaviour
             transform.position = Vector3.MoveTowards(transform.position, target.transform.position, speed * Time.deltaTime);
         }
     }
+    
+    public void SetEnabled(bool value)
+    {
+        enabled = value;
+        enemyCollider.enabled = value;
+    }
+    
     private void UpdateSprite()
     {
         movement = (target.position - transform.position).normalized;
