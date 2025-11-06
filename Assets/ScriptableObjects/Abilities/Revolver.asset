@@ -14,11 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeName: Revolver
   description: Revolves around the player and damages enemies on impact
+  level: 1
   icon: {fileID: -1108336457769115316, guid: 859f03328a9156543b6addf5ad42903f, type: 3}
   damage: 20
   cooldown: 0
   range: 2
   speed: 90
-  moveSpeedMultiplier: 0
+  soundTimerMax: 2
+  multiplier: 0
   prefab: {fileID: 4434213269345870061, guid: 6cfa7db8e4d55f64d87ade61e93a2432, type: 3}
-  level: 1
+  sound: {fileID: 8300000, guid: d55d290362e4a384da04827d065424f4, type: 3}

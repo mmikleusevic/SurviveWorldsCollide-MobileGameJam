@@ -24,7 +24,6 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private bool isEnemyDead = false;
     [SerializeField] private Animator animator;
     [SerializeField] private AudioClip deathAudio;
-    [SerializeField] private AudioClip enemyHitAudio;
 
     private bool isInvincible;
 
@@ -40,8 +39,6 @@ public class EnemyHealth : MonoBehaviour
         if (isEnemyDead) return;
         
         currentHealth -= damage;
-        
-        SoundManager.Instance.PlaySfx(enemyHitAudio);
 
         float lifestealMultiplier = 0;
         AbilityEntry abilityEntry = GameManager.Instance.Player.AbilityTracker.GetAbility(SURVIVOR_VAMPIRE);

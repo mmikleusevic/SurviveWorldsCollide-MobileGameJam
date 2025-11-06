@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Managers;
 using Player;
 using UnityEngine;
 
@@ -10,6 +11,9 @@ public class DamageAura : Ability
     
     private float damagePerSecond;
     private float tickRate = 1f;
+    private float soundTimer;
+    private float soundTimerMax;
+    private AudioClip sound;
 
     private readonly Dictionary<EnemyHealth, float> nextDamageTime = new Dictionary<EnemyHealth, float>();
     
@@ -19,6 +23,9 @@ public class DamageAura : Ability
         tickRate = upgradeData.cooldown;
         Level = upgradeData.level;
         AbilityName = upgradeData.name;
+        sound = upgradeData.sound;
+        soundTimerMax = upgradeData.soundTimerMax;
+        soundTimer = soundTimerMax;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -48,6 +55,13 @@ public class DamageAura : Ability
     private void Update()
     {
         float currentTime = Time.time;
+        soundTimer += Time.deltaTime;
+
+        if (soundTimer > soundTimerMax)
+        {
+            soundTimer = 0;
+            SoundManager.Instance.PlaySfx(sound);
+        }
         
         List<EnemyHealth> enemies = new List<EnemyHealth>(nextDamageTime.Keys);
 

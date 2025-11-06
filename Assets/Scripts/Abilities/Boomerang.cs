@@ -15,6 +15,7 @@ public class Boomerang : Ability
 
     private Player.Player player;
     private Transform currentTarget;
+    private AudioClip sound;
     
     private BoomerangState boomerangState;
     private float damage;
@@ -34,6 +35,7 @@ public class Boomerang : Ability
         range = upgradeData.range;
         Level = upgradeData.level;
         AbilityName = upgradeData.name;
+        sound = upgradeData.sound;
     }
 
     void Update()
@@ -132,8 +134,9 @@ public class Boomerang : Ability
     void OnTriggerEnter2D(Collider2D collision)
     {
         EnemyHealth enemy = collision.GetComponent<EnemyHealth>();
-        if (enemy)
+        if (enemy && currentTarget && enemy.transform == currentTarget)
         {
+            SoundManager.Instance.PlaySfx(sound);
             enemy.TakeDamage(damage);
         }
     }
