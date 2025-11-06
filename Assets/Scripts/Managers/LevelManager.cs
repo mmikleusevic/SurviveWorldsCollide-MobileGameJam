@@ -21,10 +21,8 @@ namespace Managers
         
         private IEnumerator LoadScene(string sceneName)
         {
-            if (EnemyManager.Instance)
-            {
-                EnemyManager.Instance.ClearAllPools();
-            }
+            if (EnemyManager.Instance) EnemyManager.Instance.ClearAllPools();
+            if (ObjectPool.Instance) ObjectPool.Instance.ClearAllPools();
             
             Scene currentScene = SceneManager.GetActiveScene();
     

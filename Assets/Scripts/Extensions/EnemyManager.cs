@@ -51,7 +51,7 @@ namespace Extensions
             activeEnemies.Clear();
         }
 
-        public GameObject GetPooledEnemy(GameObject enemyPrefab, Transform parent = null)
+        public GameObject GetPooled(GameObject enemyPrefab, Transform parent = null)
         {
             
             if (!pools.TryGetValue(enemyPrefab, out Queue<GameObject> pool))
@@ -85,6 +85,8 @@ namespace Extensions
                 return;
             }
 
+            activeEnemies.Remove(enemy);
+            
             enemy.SetActive(false);
             enemy.transform.SetParent(poolParent.transform);
             enemy.transform.position = Vector3.zero;
@@ -97,7 +99,6 @@ namespace Extensions
             }
 
             pool.Enqueue(enemy);
-            activeEnemies.Remove(enemy);
         }
 
         public List<GameObject> GetActiveEnemies()
@@ -108,7 +109,7 @@ namespace Extensions
 
     public static class EnemyManagerExtensions
     {
-        public static GameObject GetPooledEnemy(this GameObject prefab, Transform parent = null)
+        public static GameObject GetEnemyPooled(this GameObject prefab, Transform parent = null)
         {
             if (!EnemyManager.Instance)
             {
@@ -116,10 +117,10 @@ namespace Extensions
                 return null;
             }
 
-            return EnemyManager.Instance.GetPooledEnemy(prefab, parent);
+            return EnemyManager.Instance.GetPooled(prefab, parent);
         }
 
-        public static void ReturnToPool(this GameObject enemy)
+        public static void ReturnEnemyToPool(this GameObject enemy)
         {
             if (!EnemyManager.Instance)
             {

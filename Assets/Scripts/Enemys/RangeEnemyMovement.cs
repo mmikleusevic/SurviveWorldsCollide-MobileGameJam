@@ -33,7 +33,6 @@ public class RangeEnemyMovement : MonoBehaviour, IDisableable
         enabled = value;
     }
     
-    
     private void UpdateSprite()
     {
         movement = (target.position - transform.position).normalized;

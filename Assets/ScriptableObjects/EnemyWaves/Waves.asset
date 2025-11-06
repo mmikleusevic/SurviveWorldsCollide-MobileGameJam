@@ -16,7 +16,7 @@ MonoBehaviour:
   - waveNumber: 1
     waveTimer: 10
     spownInterval: 2
-    enemyCount: 2
+    enemyCount: 5
     enemyType:
     - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
     waveMusic: {fileID: 8300000, guid: 2735e9649b89dda4b95fe0e09b3ce50f, type: 3}

@@ -30,6 +30,12 @@ public class SpawningEnemyWaves : MonoBehaviour
 
     private void Update()
     {
+        if (!UpgradeManager.HasSelectedFirstUpgrade)
+        {
+            waveTimerText.text = "Select your first upgrade!";
+            return;
+        }
+        
         if(timeBetweenWaves > 0)
         {
             if (startNextWave) {
@@ -78,7 +84,9 @@ public class SpawningEnemyWaves : MonoBehaviour
             int index = Random.Range(0, wave.enemyType.Length);
             GameObject enemyPrefab = wave.enemyType[index];
 
-            GameObject enemy = enemyPrefab.GetPooledEnemy();
+            GameObject enemy = enemyPrefab.GetEnemyPooled();
+            
+            enemy.transform.position = GetEnemyPosition();
             
             IDisableable[] disablableComponents = enemy.GetComponentsInChildren<IDisableable>();
             foreach (IDisableable disablable in disablableComponents)
@@ -86,7 +94,6 @@ public class SpawningEnemyWaves : MonoBehaviour
                 disablable.SetEnabled(true);
             }
             
-            enemy.transform.position = GetEnemyPosition();
             yield return new WaitForSeconds(wave.spownInterval);
         }
 

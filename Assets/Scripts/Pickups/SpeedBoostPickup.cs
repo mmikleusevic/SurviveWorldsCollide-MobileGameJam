@@ -16,7 +16,7 @@ public class SpeedBoostPickup : MonoBehaviour
         {
             playerController.SpeedBoostPickup(speedBoostMultiplier, duration);
             SoundManager.Instance.PlaySfx(boostSound);
-            Destroy(gameObject);
+            gameObject.ReturnObjectToPool();
         }
     }
 }

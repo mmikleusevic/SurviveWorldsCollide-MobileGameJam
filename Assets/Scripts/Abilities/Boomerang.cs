@@ -19,6 +19,7 @@ public class Boomerang : Ability
     private BoomerangState boomerangState;
     private float damage;
     private float speed;
+    private float range;
     private bool returning;
     
     private void Start()
@@ -30,16 +31,19 @@ public class Boomerang : Ability
     {
         damage = upgradeData.damage;
         speed = upgradeData.speed;
+        range = upgradeData.range;
         Level = upgradeData.level;
         AbilityName = upgradeData.name;
     }
 
     void Update()
     {
+        transform.Rotate(Vector3.forward * (rotationSpeed * Time.deltaTime));
+        
         switch (boomerangState)
         {
             case BoomerangState.Searching:
-                FindNewTarget();
+                SearchForTarget();
                 break;
 
             case BoomerangState.FlyingToTarget:
@@ -50,24 +54,17 @@ public class Boomerang : Ability
                 ReturnToPlayer();
                 break;
         }
-        
-        transform.Rotate(Vector3.forward * (rotationSpeed * Time.deltaTime));
     }
     
-    private void FindNewTarget()
+    private void SearchForTarget()
     {
-        if (player) gameObject.transform.position = player.transform.position;
-        
-        List<GameObject> enemies = EnemyManager.Instance.GetActiveEnemies();
-        if (enemies.Count == 0) return;
+        transform.position = player.transform.position;
 
-        GameObject nearest = enemies
-            .OrderBy(e => Vector2.Distance(transform.position, e.transform.position))
-            .FirstOrDefault();
+        Transform nearest = GetNearestEnemy(player.transform.position, range);
 
         if (nearest)
         {
-            currentTarget = nearest.transform;
+            currentTarget = nearest;
             boomerangState = BoomerangState.FlyingToTarget;
         }
     }
@@ -79,17 +76,20 @@ public class Boomerang : Ability
             boomerangState = BoomerangState.Returning;
             return;
         }
-
-        Vector2 dir = ((Vector2)currentTarget.position - rb.position).normalized;
-        rb.MovePosition(rb.position + dir * (speed * Time.deltaTime));
         
-        float dist = Vector2.Distance(rb.position, currentTarget.position);
-        if (dist < 0.5f)
+        Vector2 direction = (currentTarget.position - transform.position).normalized;
+        transform.position += (Vector3)(direction * (speed * Time.deltaTime));
+        
+        float distanceToTarget = Vector2.Distance(transform.position, currentTarget.position);
+        if (distanceToTarget <= 0.1f)
         {
-            EnemyHealth enemy = currentTarget.GetComponent<EnemyHealth>();
-            if (enemy) enemy.TakeDamage(damage);
-
+            boomerangState = BoomerangState.Returning;
             currentTarget = null;
+        }
+        
+        float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
+        if (distanceToPlayer > range * 1.5f)
+        {
             boomerangState = BoomerangState.Returning;
         }
     }
@@ -97,14 +97,46 @@ public class Boomerang : Ability
     private void ReturnToPlayer()
     {
         if (!player) return;
-
-        Vector2 dir = ((Vector2)player.transform.position - rb.position).normalized;
-        rb.MovePosition(rb.position + dir * (speed * Time.deltaTime));
-
-        float dist = Vector2.Distance(rb.position, player.transform.position);
-        if (dist < 0.5f)
+        
+        Vector2 direction = (player.transform.position - transform.position).normalized;
+        transform.position += (Vector3)(direction * (speed * Time.deltaTime));
+        
+        float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
+        if (distanceToPlayer <= 0.1f)
         {
             boomerangState = BoomerangState.Searching;
+        }
+    }
+    
+    
+    public Transform GetNearestEnemy(Vector2 position, float maxRange)
+    {
+        Transform nearest = null;
+        float nearestDistSqr = maxRange * maxRange;
+
+        List<GameObject> activeEnemies = EnemyManager.Instance.GetActiveEnemies();
+        Debug.Log(activeEnemies.Count);
+        for (int i = activeEnemies.Count - 1; i >= 0; i--)
+        {
+            if (!activeEnemies[i]) continue;
+            
+            float distSqr = (activeEnemies[i].transform.position - (Vector3)position).sqrMagnitude;
+            if (distSqr < nearestDistSqr)
+            {
+                nearestDistSqr = distSqr;
+                nearest = activeEnemies[i].transform;
+            }
+        }
+
+        return nearest;
+    }
+    
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        EnemyHealth enemy = collision.GetComponent<EnemyHealth>();
+        if (enemy)
+        {
+            enemy.TakeDamage(damage);
         }
     }
 

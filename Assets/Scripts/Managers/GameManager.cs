@@ -24,9 +24,10 @@ namespace Managers
             Instance = this;
         }
 
-        public void SetPlayer(Player.Player player)
+        public void StartGame(Player.Player player)
         {
             Player = player;
+            UpgradeManager.Instance.ShowUpgradePanel();
         }
         
         public bool TogglePause()

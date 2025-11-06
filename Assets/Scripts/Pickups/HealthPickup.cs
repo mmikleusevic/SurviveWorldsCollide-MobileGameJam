@@ -14,7 +14,7 @@ public class HealthPickup : MonoBehaviour
         {
             SoundManager.Instance.PlaySfx(healthSound);
             health.Heal(healAmount);
-            Destroy(gameObject);
+            gameObject.ReturnObjectToPool();
         }
     }
 }
