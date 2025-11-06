@@ -1056,7 +1056,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0900b2e0fe5e21a4e8d066ec290bfdc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRangeBullet
-  enemy: {fileID: 6770663880534192618}
   speed: 6
   bulletRigidBody: {fileID: 6407106130765697374}
 --- !u!1 &1453974226449716863
@@ -1152,7 +1151,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8344814272930716741
 Transform:
   m_ObjectHideFlags: 0
@@ -1162,7 +1161,7 @@ Transform:
   m_GameObject: {fileID: 1562419397024196795}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.431, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1208,7 +1207,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0900b2e0fe5e21a4e8d066ec290bfdc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRangeBullet
-  enemy: {fileID: 6770663880534192618}
   speed: 6
   bulletRigidBody: {fileID: 3839746547468888134}
 --- !u!1 &1802351117317199573
@@ -1586,7 +1584,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0900b2e0fe5e21a4e8d066ec290bfdc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRangeBullet
-  enemy: {fileID: 6770663880534192618}
   speed: 6
   bulletRigidBody: {fileID: 7944707395297972632}
 --- !u!1 &2044830830035386716
@@ -2571,7 +2568,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0900b2e0fe5e21a4e8d066ec290bfdc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRangeBullet
-  enemy: {fileID: 6770663880534192618}
   speed: 6
   bulletRigidBody: {fileID: 4093263000685417041}
 --- !u!1 &5262329818672512617
@@ -2949,7 +2945,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0900b2e0fe5e21a4e8d066ec290bfdc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRangeBullet
-  enemy: {fileID: 6770663880534192618}
   speed: 20
   bulletRigidBody: {fileID: 106636021673703995}
 --- !u!1 &6026823327866977583
@@ -3025,7 +3020,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0900b2e0fe5e21a4e8d066ec290bfdc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRangeBullet
-  enemy: {fileID: 6770663880534192618}
   speed: 6
   bulletRigidBody: {fileID: 3106338813413202936}
 --- !u!1 &6053026139942315624
@@ -3497,6 +3491,7 @@ GameObject:
   - component: {fileID: 2714634197856374369}
   - component: {fileID: 28650514892644370}
   - component: {fileID: 5673143133198362754}
+  - component: {fileID: 3580586930742175072}
   m_Layer: 6
   m_Name: 'RangeEnemyBody '
   m_TagString: Untagged
@@ -3662,6 +3657,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 060b0abe5bb086a4e9e8f935e85af468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangeEnemyMovement
+  enemyCollider: {fileID: 7935720493273728950}
   speed: 2
   distanceFromPlayer: 5
   animator: {fileID: 2714634197856374369}
@@ -3700,15 +3696,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 5000
+  hitFlash: {fileID: 3580586930742175072}
   experiencePoints: 20
   experiencePickupPrefab: {fileID: 3403292858110045324, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
   healPickupPrefab: {fileID: 3186921665774462274, guid: b7aeda4d5c1c8ca4a91843e77fc3b078, type: 3}
+  speedPickupPrefab: {fileID: 5900794941459874955, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
+  shieldPickupPrefab: {fileID: 9203880792740290896, guid: b2f46c429b1efd3428a0dbbbf33e2d5d, type: 3}
   healPackDropChance: 5
-  xpDropChance: 50
+  speedPackDropChance: 6
+  shieldPackDropChance: 7
   isEnemyDead: 0
   animator: {fileID: 2714634197856374369}
-  deathAudio: {fileID: 8300000, guid: bd7f4a36c688a8c45a6e1ef37c53e39b, type: 3}
-  enemyHitAudio: {fileID: 8300000, guid: 0c64cf629d72fdc4788d51e277dc00ed, type: 3}
+  deathAudio: {fileID: 8300000, guid: 8921b97b9d511ca4882fe94d4699cd3b, type: 3}
 --- !u!114 &5673143133198362754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3746,6 +3745,21 @@ MonoBehaviour:
   thirdAbility: {fileID: 5717913584164879991}
   shootDistanceFromPlayer: 10
   cooldown: 4
+--- !u!114 &3580586930742175072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6770663880534192618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce3e8e1dc6764dc986dc58fdf38bc77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.HitFlash
+  spriteRenderer: {fileID: 7691548941955834398}
+  flashColor: {r: 1, g: 1, b: 1, a: 0}
+  flashDuration: 0.1
 --- !u!1 &6978251804109385197
 GameObject:
   m_ObjectHideFlags: 0

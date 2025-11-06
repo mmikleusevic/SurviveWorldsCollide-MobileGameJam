@@ -49,8 +49,18 @@ namespace Managers
 
         public void PlaySoundMuteOther(AudioClip clip)
         {
+            StartCoroutine(MuteUnmuteSFX());
             musicSource.Stop();
             musicSource.PlayOneShot(clip, 1);
+        }
+
+        private IEnumerator MuteUnmuteSFX()
+        {
+            sfxSource.mute = true;
+            
+            yield return new WaitForSeconds(1f);
+            
+            sfxSource.mute = false;
         }
         
         public void PlayPauseMusic(AudioClip pauseClip)

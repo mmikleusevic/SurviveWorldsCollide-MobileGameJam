@@ -1779,8 +1779,8 @@ RectTransform:
   - {fileID: 1214327874}
   m_Father: {fileID: 1866144268}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0.03671706}
+  m_AnchorMax: {x: 1, y: 0.9492441}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2194,7 +2194,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 4
+  orthographic size: 8
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2738,6 +2738,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c19313c8773f281439646c037a148dff, type: 2}
   - {fileID: 11400000, guid: 05dc32f57972f3846a8687d36d149f0f, type: 2}
   - {fileID: 11400000, guid: e47a86cd131a92a45b0bfdef570fe426, type: 2}
+  - {fileID: 11400000, guid: 23b64a707dc2bf64ebcdd477a9c2670e, type: 2}
+  - {fileID: 11400000, guid: 489312ba6b6ec4b46b7117e7188975f7, type: 2}
+  - {fileID: 11400000, guid: 46bd523ac231e9140ba7c61f02fcc2e0, type: 2}
 --- !u!4 &1756584758
 Transform:
   m_ObjectHideFlags: 0
@@ -1899414,6 +1899417,14 @@ PrefabInstance:
     - target: {fileID: 5029192593149465552, guid: 796129642f40b874286cbf2d78453515, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7798020769640076646, guid: 796129642f40b874286cbf2d78453515, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8236076211095684088, guid: 796129642f40b874286cbf2d78453515, type: 3}
+      propertyPath: moveSpeed
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8277936453419659562, guid: 796129642f40b874286cbf2d78453515, type: 3}
       propertyPath: playerDeadSound

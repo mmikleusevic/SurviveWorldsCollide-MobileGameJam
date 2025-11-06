@@ -6,15 +6,20 @@ using UnityEngine;
 
 public class EnemyRangeBullet : MonoBehaviour, IDisableable
 {
-    private Transform player;
-    private Vector3 direction;
-    private Vector3 target;
-    [SerializeField] private float speed = 4f;
-    [SerializeField] private Rigidbody2D bulletRigidBody;
+    protected Transform player;
+    protected Vector3 direction;
+    protected Vector3 target;
+    [SerializeField] protected float speed = 4f;
+    [SerializeField] protected Rigidbody2D bulletRigidBody;
     
     private Coroutine deactivateCoroutine;
 
     public void OnEnable()
+    {
+        SetBullet();
+    }
+
+    protected virtual void SetBullet()
     {
         player = GameManager.Instance.Player.transform;
         target = player.transform.position;
@@ -26,7 +31,7 @@ public class EnemyRangeBullet : MonoBehaviour, IDisableable
         deactivateCoroutine = StartCoroutine(DeactivateBulletAfterDelay(3f));
     }
 
-    private IEnumerator DeactivateBulletAfterDelay(float delay)
+    protected IEnumerator DeactivateBulletAfterDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
 

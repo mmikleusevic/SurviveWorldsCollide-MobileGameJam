@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7675018756445556819}
   - component: {fileID: 4056357770922666976}
   - component: {fileID: 4845368073742004101}
+  - component: {fileID: 1229289011011946941}
   m_Layer: 6
   m_Name: RobotPrefab
   m_TagString: Untagged
@@ -51,6 +52,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 10
+  hitFlash: {fileID: 1229289011011946941}
   experiencePoints: 20
   experiencePickupPrefab: {fileID: 3403292858110045324, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
   healPickupPrefab: {fileID: 3186921665774462274, guid: b7aeda4d5c1c8ca4a91843e77fc3b078, type: 3}
@@ -62,7 +64,6 @@ MonoBehaviour:
   isEnemyDead: 0
   animator: {fileID: 8045406473705873386}
   deathAudio: {fileID: 8300000, guid: 8921b97b9d511ca4882fe94d4699cd3b, type: 3}
-  enemyHitAudio: {fileID: 8300000, guid: 0c64cf629d72fdc4788d51e277dc00ed, type: 3}
 --- !u!95 &8045406473705873386
 Animator:
   serializedVersion: 7
@@ -222,6 +223,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &1229289011011946941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263676235657886340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce3e8e1dc6764dc986dc58fdf38bc77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.HitFlash
+  spriteRenderer: {fileID: 4056357770922666976}
+  flashColor: {r: 1, g: 0.49803922, b: 0.49803922, a: 1}
+  flashDuration: 0.1
 --- !u!1 &6730968617942481144
 GameObject:
   m_ObjectHideFlags: 0

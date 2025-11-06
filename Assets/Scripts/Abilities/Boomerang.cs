@@ -5,6 +5,7 @@ using Extensions;
 using Managers;
 using Player;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Boomerang : Ability
 {
@@ -21,6 +22,8 @@ public class Boomerang : Ability
     private float damage;
     private float speed;
     private float range;
+    private float cooldown;
+    private float currentCooldownTime;
     private bool returning;
     
     private void Start()
@@ -34,6 +37,7 @@ public class Boomerang : Ability
         speed = upgradeData.speed;
         range = upgradeData.range;
         Level = upgradeData.level;
+        cooldown = upgradeData.cooldown;
         AbilityName = upgradeData.name;
         sound = upgradeData.sound;
     }
@@ -60,7 +64,10 @@ public class Boomerang : Ability
     
     private void SearchForTarget()
     {
+        currentCooldownTime += Time.deltaTime;
         transform.position = player.transform.position;
+
+        if (currentCooldownTime < cooldown) return;
 
         Transform nearest = GetNearestEnemy(player.transform.position, range);
 
@@ -107,6 +114,7 @@ public class Boomerang : Ability
         if (distanceToPlayer <= 0.1f)
         {
             boomerangState = BoomerangState.Searching;
+            currentCooldownTime = 0;
         }
     }
     
@@ -120,6 +128,8 @@ public class Boomerang : Ability
 
         for (int i = activeEnemies.Count - 1; i >= 0; i--)
         {
+            if (!activeEnemies[i]) continue;
+            
             float distSqr = (activeEnemies[i].transform.position - (Vector3)position).sqrMagnitude;
             if (distSqr < nearestDistSqr)
             {
@@ -136,7 +146,8 @@ public class Boomerang : Ability
         EnemyHealth enemy = collision.GetComponent<EnemyHealth>();
         if (enemy && currentTarget && enemy.transform == currentTarget)
         {
-            SoundManager.Instance.PlaySfx(sound);
+            int chance = Random.Range(1, 6);
+            if (chance == 1) SoundManager.Instance.PlaySfx(sound);
             enemy.TakeDamage(damage);
         }
     }

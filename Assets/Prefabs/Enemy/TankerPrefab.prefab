@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1234269554172621145}
   - component: {fileID: 7713107999526179293}
-  - component: {fileID: 7282599690661861100}
+  - component: {fileID: 4482281177545735342}
   m_Layer: 11
   m_Name: MeleeAttackRange
   m_TagString: Untagged
@@ -45,10 +45,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f85aa493d6bf037468624403f7246b94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyAttack
-  enemyCollider: {fileID: 7282599690661861100}
+  enemyCollider: {fileID: 4482281177545735342}
   attackDamage: 10
-  attackSpeed: 2
---- !u!58 &7282599690661861100
+  attackSpeed: 1
+--- !u!58 &4482281177545735342
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -83,7 +83,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.25
+  m_Radius: 0.5
 --- !u!1 &6321831423879921275
 GameObject:
   m_ObjectHideFlags: 0
@@ -98,9 +98,10 @@ GameObject:
   - component: {fileID: 5699005451890858033}
   - component: {fileID: 2091867977643403561}
   - component: {fileID: 7182473500114050581}
-  - component: {fileID: 5094365872620394223}
+  - component: {fileID: 6385105242059419613}
+  - component: {fileID: 4404853171859758711}
   m_Layer: 6
-  m_Name: BirdPrefab
+  m_Name: TankerPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -169,7 +170,7 @@ SpriteRenderer:
   m_SortingLayerID: -49734253
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 3426827372577626301, guid: 810af4d8a235ca54099febcfc61ecce9, type: 3}
+  m_Sprite: {fileID: 7496300452642637155, guid: 5dd9f416c9c06f64688153640ef73a5a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -217,7 +218,7 @@ Animator:
   m_GameObject: {fileID: 6321831423879921275}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 0faa668913e0aaf41a0057276359cff3, type: 2}
+  m_Controller: {fileID: 9100000, guid: 36be3f49c43e9e142bbb2f7ba5253046, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -241,9 +242,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a02169b823820f46b2bec961692b264, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyMovement
-  enemyCollider: {fileID: 5094365872620394223}
+  enemyCollider: {fileID: 6385105242059419613}
   speed: 2
-  distanceFromPlayer: 0.5
+  distanceFromPlayer: 0.1
   animator: {fileID: 5699005451890858033}
 --- !u!114 &7182473500114050581
 MonoBehaviour:
@@ -258,7 +259,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 10
-  experiencePoints: 10
+  hitFlash: {fileID: 4404853171859758711}
+  experiencePoints: 50
   experiencePickupPrefab: {fileID: 3403292858110045324, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
   healPickupPrefab: {fileID: 3186921665774462274, guid: b7aeda4d5c1c8ca4a91843e77fc3b078, type: 3}
   speedPickupPrefab: {fileID: 5900794941459874955, guid: e3d81feafcb868f45bfa58029599fa54, type: 3}
@@ -268,9 +270,8 @@ MonoBehaviour:
   shieldPackDropChance: 7
   isEnemyDead: 0
   animator: {fileID: 5699005451890858033}
-  deathAudio: {fileID: 8300000, guid: 92cde2c2efcbbd84d8602b755ee70527, type: 3}
-  enemyHitAudio: {fileID: 8300000, guid: debc988316976d647976e9e2a7ca42e4, type: 3}
---- !u!58 &5094365872620394223
+  deathAudio: {fileID: 8300000, guid: 0c64cf629d72fdc4788d51e277dc00ed, type: 3}
+--- !u!58 &6385105242059419613
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -305,4 +306,19 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.25
+  m_Radius: 0.5
+--- !u!114 &4404853171859758711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6321831423879921275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce3e8e1dc6764dc986dc58fdf38bc77a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.HitFlash
+  spriteRenderer: {fileID: 8799333090134481805}
+  flashColor: {r: 1, g: 0.49803922, b: 0.49803922, a: 1}
+  flashDuration: 0.1

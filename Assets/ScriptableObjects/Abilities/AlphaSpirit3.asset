@@ -17,9 +17,10 @@ MonoBehaviour:
   level: 3
   icon: {fileID: -365946064537116050, guid: fd2970fea2329d6429262dc881ef1d64, type: 3}
   damage: 10
-  cooldown: 0.3
+  cooldown: 0.5
   range: 5
   speed: 0
+  soundTimerMax: 0
   multiplier: 0
   prefab: {fileID: 5525750482566873475, guid: c778b5ae5838cad4ebd57230e90e029f, type: 3}
   sound: {fileID: 8300000, guid: 3403d143ec35fa742a2da4e71f68f82e, type: 3}

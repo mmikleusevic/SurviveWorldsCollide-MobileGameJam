@@ -14,11 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeName: Gotta Go Fast
   description: Increases player base move speed
+  level: 3
   icon: {fileID: -2465938475282332766, guid: 4cf91a26488b1454e9f66af7ceefdbd4, type: 3}
   damage: 0
   cooldown: 0
   range: 0
   speed: 0
-  moveSpeedMultiplier: 1.5
+  soundTimerMax: 0
+  multiplier: 1.4
   prefab: {fileID: 4106870245535812552, guid: c5592cd42e6b49344b262d8e3eb68291, type: 3}
-  level: 3
+  sound: {fileID: 0}

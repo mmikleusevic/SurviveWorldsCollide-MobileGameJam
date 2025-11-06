@@ -56,6 +56,8 @@ public class Garnade : Ability
 
         for (int i = activeEnemies.Count - 1; i >= 0; i--)
         {
+            if (!activeEnemies[i]) continue;
+            
             float distSqr = (activeEnemies[i].transform.position - (Vector3)position).sqrMagnitude;
             if (distSqr < nearestDistSqr)
             {

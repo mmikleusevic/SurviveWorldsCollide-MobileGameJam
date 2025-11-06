@@ -20,7 +20,7 @@ MonoBehaviour:
   cooldown: 1
   range: 0
   speed: 1.5
-  soundTimerMax: 1.5
+  soundTimerMax: 2
   multiplier: 0
   prefab: {fileID: 281609172613999156, guid: 29bafd5ae52822143bc0849332d3f532, type: 3}
   sound: {fileID: 8300000, guid: 5ca9fb7f2cf92004d997b553bf27c390, type: 3}

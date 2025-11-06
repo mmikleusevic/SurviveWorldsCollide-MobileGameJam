@@ -1,6 +1,7 @@
 using System;
 using Managers;
 using System.Collections;
+using DefaultNamespace;
 using Extensions;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -12,7 +13,8 @@ public class EnemyHealth : MonoBehaviour
     public event Action<EnemyHealth> OnEnemyDead;
     
     [SerializeField] private float maxHealth = 100;
-    private float currentHealth;
+    protected float currentHealth;
+    [SerializeField] protected HitFlash hitFlash;
     [SerializeField] private int experiencePoints = 1;
     [SerializeField] private ExperiencePickup experiencePickupPrefab;
     [SerializeField] private HealthPickup healPickupPrefab;
@@ -21,11 +23,9 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private int healPackDropChance = 5;
     [SerializeField] private int speedPackDropChance = 6;
     [SerializeField] private int shieldPackDropChance = 7;
-    [SerializeField] private bool isEnemyDead = false;
-    [SerializeField] private Animator animator;
-    [SerializeField] private AudioClip deathAudio;
-
-    private bool isInvincible;
+    [SerializeField] protected bool isEnemyDead = false;
+    [SerializeField] protected Animator animator;
+    [SerializeField] protected AudioClip deathAudio;
 
     private void OnEnable()
     {
@@ -34,11 +34,12 @@ public class EnemyHealth : MonoBehaviour
         isEnemyDead = false;
     }
 
-    public void TakeDamage(float damage)
+    public virtual void TakeDamage(float damage)
     {
         if (isEnemyDead) return;
         
         currentHealth -= damage;
+        hitFlash.Flash();
 
         float lifestealMultiplier = 0;
         AbilityEntry abilityEntry = GameManager.Instance.Player.AbilityTracker.GetAbility(SURVIVOR_VAMPIRE);
@@ -70,7 +71,8 @@ public class EnemyHealth : MonoBehaviour
         
         animator.SetTrigger("die");
         
-        SoundManager.Instance.PlaySfx(deathAudio);
+        int chance = Random.Range(1, 6);
+        if (chance == 1) SoundManager.Instance.PlaySfx(deathAudio);
 
         SpawnPickUp();
         yield return new WaitForSeconds(0.5f);

@@ -71,12 +71,11 @@ public class SpawningEnemyWaves : MonoBehaviour
     private void SpawnEnemies() {
         startNextWave = false;
         
-
         StartCoroutine(OneByOneSpown());
-        
     }
 
-    private IEnumerator OneByOneSpown() {
+    private IEnumerator OneByOneSpown() 
+    {
         Wave wave = enemyWavesData.waves[waveIndex];
 
         SoundManager.Instance.PlayMusic(wave.waveMusic);

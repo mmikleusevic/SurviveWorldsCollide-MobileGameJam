@@ -1,64 +1,94 @@
+﻿using System.Collections;
+using Extensions;
 using Managers;
-using System.Collections;
 using UnityEngine;
 
-public class BossAttack : MonoBehaviour
+namespace DefaultNamespace.Enemys
 {
-    [SerializeField] private GameObject[] firstAbility;
-    [SerializeField] private GameObject[] secondAbility;
-    [SerializeField] private GameObject thirdAbility;
-    [SerializeField] public float shootDistanceFromPlayer = 20f;
-    private Transform target;
-    [SerializeField] private float cooldown = 4f;
-
-    private void Start()
+    public class BossAttack : MonoBehaviour
     {
-        Attacking();
-    }
+        [SerializeField] private EnemyRangeBullet BossBulletMidPrefab;
+        [SerializeField] private EnemyRangeBullet BossBulletSmallPrefab;
+        [SerializeField] private EnemyRangeBullet BossBulletBigPrefab;
+        
+        [SerializeField] private float cooldown = 2f;
+        [SerializeField] private int burstCount = 5;
+        [SerializeField] private float burstInterval = 0.15f;
+        [SerializeField] private int shotgunPellets = 8;
+        [SerializeField] public float shootDistanceFromPlayer = 10f;
+        
+        private Transform target;
 
-    private void Attacking()
-    {
-
-        StartCoroutine(AbilityAttack());
-
-    }
-    private IEnumerator AbilityAttack()
-    {
-        target = GameManager.Instance?.Player?.transform;
-
-        if (Vector3.Distance(transform.position, target.position) < shootDistanceFromPlayer)
+        private void Start()
         {
-            for (int i = 0; i < firstAbility.Length; i++)
+            StartCoroutine(Shoot());
+        }
+        
+        private IEnumerator Shoot()
+        {
+            target = GameManager.Instance?.Player?.transform;
+
+            while (true)
             {
+                if (target && Vector3.Distance(transform.position, target.position) < shootDistanceFromPlayer)
+                {
+                    StartCoroutine(Attack());
+                }
 
-                firstAbility[i].SetActive(true);
-                firstAbility[i].GetComponent<EnemyRangeBullet>().enabled = true;
-                firstAbility[i].transform.GetChild(0).gameObject.SetActive(true);
-
-                yield return new WaitForSeconds(0.2f);
+                yield return new WaitForSeconds(cooldown);
             }
         }
-       
-        yield return new WaitForSeconds(cooldown);
 
-        if (Vector3.Distance(transform.position, target.position) < shootDistanceFromPlayer)
+        private IEnumerator Attack()
         {
-            for (int i = 0; i < secondAbility.Length; i++)
+            int random = Random.Range(0, 3);
+            
+            if (random == 0)
             {
-                secondAbility[i].SetActive(true);
-                secondAbility[i].GetComponent<BossRangeAbilityBullet>().enabled = true;
-                secondAbility[i].transform.GetChild(0).gameObject.SetActive(true);
+                StartCoroutine(AttackShotgun());
+            }
+            else if (random == 1)
+            {
+                StartCoroutine(AttackBurst());
+            }
+            else
+            {
+                AttackSingle();
+            }
+
+            yield return null;
+        }
+
+        private IEnumerator AttackShotgun()
+        {
+            for (int i = 0; i < shotgunPellets; i++)
+            {
+                FireBullet(BossBulletSmallPrefab);
+            }
+
+            yield return new WaitForSeconds(2f);
+        }
+
+        private IEnumerator AttackBurst()
+        {
+            for (int i = 0; i < burstCount; i++)
+            {
+                FireBullet(BossBulletMidPrefab);
+                yield return new WaitForSeconds(burstInterval);
             }
         }
-        yield return new WaitForSeconds(cooldown);
 
-        if (Vector3.Distance(transform.position, target.position) < shootDistanceFromPlayer)
+        private void AttackSingle()
         {
-            thirdAbility.SetActive(true);
-            thirdAbility.GetComponent<EnemyRangeBullet>().enabled = true;
-            thirdAbility.transform.GetChild(0).gameObject.SetActive(true);
+            FireBullet(BossBulletBigPrefab);
         }
-        yield return new WaitForSeconds(cooldown);
-        yield return AbilityAttack();
+
+        private void FireBullet(EnemyRangeBullet bulletPrefab)
+        {
+            GameObject bulletObj = bulletPrefab.gameObject.GetObjectPooled();
+            bulletObj.transform.position = transform.position;
+            bulletObj.transform.rotation = Quaternion.identity;
+            bulletObj.GetComponent<EnemyRangeBullet>().enabled = true;
+        }
     }
 }
