@@ -29,6 +29,8 @@ namespace DefaultNamespace
 
         public void TakeDamage(float damage)
         {
+            
+            
             if (isInvincible)
             {
                 isInvincible = false;
@@ -59,6 +61,8 @@ namespace DefaultNamespace
         public void Heal(float healAmount)
         {
             currentHealth = Mathf.Clamp(currentHealth + healAmount, 0, maxHealth);
+            
+            OnHealthChanged?.Invoke(currentHealth, maxHealth);
         }
     }
 }

@@ -106,7 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpeedBoostPickup
   speedBoostMultiplier: 1.2
   duration: 5
-  boostSound: {fileID: 8300000, guid: ce0d63a28856b5747a365b70967e9c87, type: 3}
+  boostSound: {fileID: 8300000, guid: 3fe4a838c2850ce4eb1903631f3f3654, type: 3}
 --- !u!58 &9078583777382853439
 CircleCollider2D:
   m_ObjectHideFlags: 0

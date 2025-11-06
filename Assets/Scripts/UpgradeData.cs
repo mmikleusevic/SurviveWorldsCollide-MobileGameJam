@@ -15,7 +15,7 @@ public class UpgradeData : ScriptableObject
     public float speed;
     
     [Header("Player Modifiers")]
-    public float moveSpeedMultiplier;
+    public float multiplier;
     
     [Header("Ability Reference")]
     public Ability prefab;

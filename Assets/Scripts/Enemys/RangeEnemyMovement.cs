@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class RangeEnemyMovement : MonoBehaviour, IDisableable
 {
+    [SerializeField] private Collider2D enemyCollider;
     [SerializeField] public float speed = 2f;
     [SerializeField] public float distanceFromPlayer = 5f;
     private Transform target;
@@ -31,6 +32,7 @@ public class RangeEnemyMovement : MonoBehaviour, IDisableable
     public void SetEnabled(bool value)
     {
         enabled = value;
+        enemyCollider.enabled = value;
     }
     
     private void UpdateSprite()

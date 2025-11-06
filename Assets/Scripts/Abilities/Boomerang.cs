@@ -115,11 +115,9 @@ public class Boomerang : Ability
         float nearestDistSqr = maxRange * maxRange;
 
         List<GameObject> activeEnemies = EnemyManager.Instance.GetActiveEnemies();
-        Debug.Log(activeEnemies.Count);
+
         for (int i = activeEnemies.Count - 1; i >= 0; i--)
         {
-            if (!activeEnemies[i]) continue;
-            
             float distSqr = (activeEnemies[i].transform.position - (Vector3)position).sqrMagnitude;
             if (distSqr < nearestDistSqr)
             {

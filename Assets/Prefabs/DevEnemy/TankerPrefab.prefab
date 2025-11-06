@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f85aa493d6bf037468624403f7246b94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyAttack
+  enemyCollider: {fileID: 4482281177545735342}
   attackDamage: 10
   attackSpeed: 2
 --- !u!58 &4482281177545735342
@@ -240,6 +241,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a02169b823820f46b2bec961692b264, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyMovement
+  enemyCollider: {fileID: 6385105242059419613}
   speed: 2
   distanceFromPlayer: 0.5
   animator: {fileID: 5699005451890858033}

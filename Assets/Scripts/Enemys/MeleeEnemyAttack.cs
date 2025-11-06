@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class MeleeEnemyAttack : MonoBehaviour, IDisableable
 {
+    [SerializeField] private Collider2D enemyCollider;
     [SerializeField] public float attackDamage = 10f;
     [SerializeField] private float attackSpeed = 2f;
      private float lastAttackTime;
@@ -19,9 +20,10 @@ public class MeleeEnemyAttack : MonoBehaviour, IDisableable
             }
         }
     }
-    
+
     public void SetEnabled(bool value)
     {
         enabled = value;
+        enemyCollider.enabled = value;
     }
 }

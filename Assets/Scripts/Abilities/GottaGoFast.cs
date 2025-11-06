@@ -15,7 +15,7 @@ public class GottaGoFast : Ability
         AbilityName = upgradeData.name;
 
         PlayerController playerController = GetComponentInParent<PlayerController>();
-        playerController.GottaGoFast(upgradeData.moveSpeedMultiplier);
+        playerController.GottaGoFast(upgradeData.multiplier);
     }
 
     public override void Destroy()

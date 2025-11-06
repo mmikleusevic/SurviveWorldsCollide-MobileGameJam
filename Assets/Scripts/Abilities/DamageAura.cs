@@ -26,7 +26,14 @@ public class DamageAura : Ability
         if (other.TryGetComponent(out EnemyHealth enemy))
         {
             if (!nextDamageTime.ContainsKey(enemy)) nextDamageTime.Add(enemy, Time.time + tickRate);
+            enemy.OnEnemyDead += RemoveEnemyFromAura;
         }
+    }
+
+    private void RemoveEnemyFromAura(EnemyHealth enemy)
+    {
+        nextDamageTime.Remove(enemy);
+        enemy.OnEnemyDead -= RemoveEnemyFromAura;
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -34,6 +41,7 @@ public class DamageAura : Ability
         if (other.TryGetComponent(out EnemyHealth enemy))
         {
             nextDamageTime.Remove(enemy);
+            enemy.OnEnemyDead -= RemoveEnemyFromAura;
         }
     }
 
@@ -50,12 +58,15 @@ public class DamageAura : Ability
                 nextDamageTime.Remove(enemy);
                 continue;
             }
-            
-            if (currentTime < nextDamageTime[enemy]) return;
+            if (!nextDamageTime.ContainsKey(enemy)) continue;
+            if (currentTime < nextDamageTime[enemy]) continue;
             
             enemy.TakeDamage(damagePerSecond);
 
-            nextDamageTime[enemy] = currentTime + tickRate;
+            if (nextDamageTime.ContainsKey(enemy))
+            {
+                nextDamageTime[enemy] = currentTime + tickRate;
+            }
         }
     }
 

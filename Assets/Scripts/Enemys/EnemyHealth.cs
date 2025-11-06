@@ -1,10 +1,16 @@
+using System;
 using Managers;
 using System.Collections;
 using Extensions;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class EnemyHealth : MonoBehaviour
 {
+    private const string SURVIVOR_VAMPIRE = "Survivor Vampire";
+
+    public event Action<EnemyHealth> OnEnemyDead;
+    
     [SerializeField] private float maxHealth = 100;
     private float currentHealth;
     [SerializeField] private int experiencePoints = 1;
@@ -31,13 +37,26 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        currentHealth -= damage;
+        if (isEnemyDead) return;
         
-        SoundManager.Instance.PlaySfx(enemyHitAudio);
+        currentHealth -= damage;
+
+        float lifestealMultiplier = 0;
+        AbilityEntry abilityEntry = GameManager.Instance.Player.AbilityTracker.GetAbility(SURVIVOR_VAMPIRE);
+        
+        if (abilityEntry != null)
+        {
+            lifestealMultiplier = abilityEntry.Data.multiplier;
+        }
+
+        float amountToHeal = damage * lifestealMultiplier;
+        
+        GameManager.Instance.Player.PlayerHealth.Heal(amountToHeal);
 
         if (currentHealth <= 0 && !isEnemyDead)
         {
             isEnemyDead = true;
+            OnEnemyDead?.Invoke(this);
             StartCoroutine(EnemyDead());
         }
     }
@@ -49,14 +68,14 @@ public class EnemyHealth : MonoBehaviour
         {
             disablable.SetEnabled(false);
         }
-
+        
         animator.SetTrigger("die");
         
         SoundManager.Instance.PlaySfx(deathAudio);
 
         SpawnPickUp();
         yield return new WaitForSeconds(0.5f);
-
+        
         gameObject.ReturnEnemyToPool();
     }
 
@@ -72,11 +91,11 @@ public class EnemyHealth : MonoBehaviour
         }
         else if (randomChance == speedPackDropChance)
         {
-            pickup = healPickupPrefab.gameObject.GetObjectPooled();
+            pickup = speedPickupPrefab.gameObject.GetObjectPooled();
         }
         else if (randomChance == shieldPackDropChance)
         {
-            pickup = healPickupPrefab.gameObject.GetObjectPooled();
+            pickup = shieldPickupPrefab.gameObject.GetObjectPooled();
         }
         else
         {
