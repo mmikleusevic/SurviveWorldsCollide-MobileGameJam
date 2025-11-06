@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class PauseUI : MonoBehaviour
 {
+    [SerializeField] private GameObject background;
     [SerializeField] public GameObject pausePanel;
     [SerializeField] private Button pauseButton;
     [SerializeField] private Button resumeButton;
@@ -16,6 +17,7 @@ public class PauseUI : MonoBehaviour
     
     private void Awake()
     {
+        background.SetActive(false);
         pausePanel.SetActive(false);
     }
     
@@ -37,17 +39,22 @@ public class PauseUI : MonoBehaviour
     
     private void TogglePause()
     {
+        SoundManager.Instance.PlayConfirmSound();
         bool isPaused = GameManager.Instance.TogglePause();
+        background.SetActive(isPaused);
         pausePanel.SetActive(isPaused);
     }
 
     private void OpenOptions()
     {
+        SoundManager.Instance.PlayConfirmSound();
         options.gameObject.SetActive(true);
     }
 
     private void BackToMainMenu()
     {
-        LevelManager.Instance.ReturnToMenu();
+        SoundManager.Instance.PlayConfirmSound();
+        GameManager.Instance.TogglePause();
+        LevelManager.Instance.LoadSceneByName("MainMenu");
     }
 }

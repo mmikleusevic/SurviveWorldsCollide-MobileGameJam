@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fcc4ec46c011fc4894af18d2d8ff6cf, type: 3}
+  m_Name: HeroesNeverDie3
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeName: Heroes Never Die
+  description: Increases player max health
+  icon: {fileID: 8440371743076543948, guid: 7340630e740c2d144ac6c87f9291c294, type: 3}
+  damage: 0
+  cooldown: 0
+  range: 0
+  speed: 0
+  multiplier: 2
+  prefab: {fileID: 316170649417383809, guid: cd1bfc2f575dee945bffac8e07a2fe31, type: 3}
+  level: 3

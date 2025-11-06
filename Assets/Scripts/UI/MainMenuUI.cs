@@ -23,7 +23,7 @@ public class MainMenuUI : MonoBehaviour
     {
         foreach (AudioClip clip in menuMusic)
         {
-            StartCoroutine(SoundManager.Instance.PlayMusic(clip));
+            SoundManager.Instance.PlayMusic(clip);
             yield return new WaitForSeconds(clip.length);
         }
 
@@ -46,12 +46,13 @@ public class MainMenuUI : MonoBehaviour
 
     private void PlayGame()
     {
-        StopAllCoroutines();
-        LevelManager.Instance.LoadGame();
+        SoundManager.Instance.PlayConfirmSound();
+        LevelManager.Instance.LoadSceneByName("Marin");
     }
     
     private void OpenOptions()
     {
+        SoundManager.Instance.PlayConfirmSound();
         optionsPanel.SetActive(true);
     }
 

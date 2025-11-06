@@ -22,6 +22,6 @@ public class ExperiencePickup : MonoBehaviour
     {
         SoundManager.Instance.PlaySfx(experienceSound);
         ExperienceSystem.Instance.AddExperience(xpAmount);
-        Destroy(gameObject);
+        gameObject.ReturnObjectToPool();
     }
 }

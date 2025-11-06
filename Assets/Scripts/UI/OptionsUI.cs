@@ -62,6 +62,7 @@ namespace UI
 
         private void BackToMainMenu()
         {
+            SoundManager.Instance.PlayConfirmSound();
             gameObject.SetActive(false);
         }
     

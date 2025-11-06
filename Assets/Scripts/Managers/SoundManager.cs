@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
 namespace Managers
@@ -12,16 +13,13 @@ namespace Managers
         private const string SFX_VOLUME = "SFX_VOLUME";
         
         public static SoundManager Instance { get; private set; }
-
-        [SerializeField] private AudioSource pauseMusicSource;
-        [SerializeField] private AudioSource mainMusicSource;
+        
+        [SerializeField] private AudioSource musicSource;
         [SerializeField] private AudioSource sfxSource;
+        [SerializeField] private AudioClip[] confirmSounds;
         
-        [SerializeField] private float transitionTime;
-        
-        private AudioClip currentMainMusic;
-        private float mainMusicTime;
-        private float userMusicVolume;
+        private AudioClip lastMainMusic;
+        private float lastMainMusicTime;
         
         private void Awake()
         {
@@ -30,93 +28,45 @@ namespace Managers
 
         private void Start()
         {
-            userMusicVolume = PlayerPrefs.GetFloat(VOLUME, 1f);
-            SetVolume(userMusicVolume);
+            float musicVolume = PlayerPrefs.GetFloat(VOLUME, 1f);
+            SetVolume(musicVolume);
     
             float sfxVolume = PlayerPrefs.GetFloat(SFX_VOLUME, 1f);
             SetSfxVolume(sfxVolume);
         }
-        
-        public IEnumerator PlayMusic(AudioClip clip)
+
+        public void PlayConfirmSound()
         {
-            float startingVolume = mainMusicSource.volume;
-            float endingVolume = 0;
-            
-            yield return StartCoroutine(SmoothChangeVolume(mainMusicSource, startingVolume, endingVolume));
-            
-            currentMainMusic = clip;
-            mainMusicSource.clip = clip;
-            mainMusicSource.Play();
-            
-            float tempVolume = startingVolume;
-            startingVolume = mainMusicSource.volume;
-            endingVolume = tempVolume;
-            
-            yield return StartCoroutine(SmoothChangeVolume(mainMusicSource, startingVolume, endingVolume));
+            AudioClip confirmClip = confirmSounds[Random.Range(0, confirmSounds.Length)];
+            PlaySfx(confirmClip);
+        }
+
+        public void PlayMusic(AudioClip clip)
+        {
+            musicSource.clip = clip;
+            musicSource.Play();
+        }
+
+        public void PlaySoundMuteOther(AudioClip clip)
+        {
+            musicSource.Stop();
+            musicSource.PlayOneShot(clip, 1);
         }
         
-        private void PauseMainMusic()
+        public void PlayPauseMusic(AudioClip pauseClip)
         {
-            if (!mainMusicSource.isPlaying) return;
+            lastMainMusic = musicSource.clip;
+            lastMainMusicTime = musicSource.time;
             
-            mainMusicTime = mainMusicSource.time;
-            mainMusicSource.Pause();
+            musicSource.clip = pauseClip;
+            musicSource.Play();
         }
 
-        private void ResumeMainMusic()
+        public void PlayMainMusic()
         {
-            if (!currentMainMusic) return;
-            
-            mainMusicSource.clip = currentMainMusic;
-            mainMusicSource.time = mainMusicTime;
-            mainMusicSource.Play();
-        }
-        
-        private void StopPauseMusic()
-        {
-            if (!pauseMusicSource.isPlaying) return;
-            
-            pauseMusicSource.Stop();
-            pauseMusicSource.clip = null;
-        }
-
-        private IEnumerator SmoothChangeVolume(AudioSource source, float startingVolume, float endingVolume)
-        {
-            float timer = 0;
-
-            while (timer < transitionTime)
-            {
-                float t = timer / transitionTime;
-                source.volume = Mathf.Lerp(startingVolume, endingVolume, t);
-                timer += Time.unscaledDeltaTime;
-                yield return null;
-            }
-
-            source.volume = endingVolume;
-        }
-        
-        public IEnumerator FadeToPauseMusic(AudioClip pauseClip)
-        {
-            yield return StartCoroutine(SmoothChangeVolume(mainMusicSource, mainMusicSource.volume, 0f));
-
-            PauseMainMusic();
-            
-            pauseMusicSource.clip = pauseClip;
-            pauseMusicSource.volume = 0f;
-            pauseMusicSource.Play();
-            
-            yield return StartCoroutine(SmoothChangeVolume(pauseMusicSource, 0f, userMusicVolume));
-        }
-
-        public IEnumerator FadeToMainMusic()
-        {
-            yield return StartCoroutine(SmoothChangeVolume(pauseMusicSource, pauseMusicSource.volume, 0f));
-
-            StopPauseMusic();
-            ResumeMainMusic();
-            
-            mainMusicSource.volume = 0f;
-            yield return StartCoroutine(SmoothChangeVolume(mainMusicSource, 0f, userMusicVolume));
+            musicSource.clip = lastMainMusic;
+            musicSource.time = lastMainMusicTime;
+            musicSource.Play();
         }
 
         public void PlaySfx(AudioClip clip)
@@ -129,15 +79,13 @@ namespace Managers
         
         public void SetVolume(float volume)
         {
-            userMusicVolume = volume;
-            mainMusicSource.volume = volume;
-            pauseMusicSource.volume = volume;
+            musicSource.volume = volume;
             PlayerPrefs.SetFloat(VOLUME, volume);
         }
  
         public float GetVolume()
         {
-            return userMusicVolume;
+            return musicSource.volume;
         }
         
         public void SetSfxVolume(float sfxVolume)

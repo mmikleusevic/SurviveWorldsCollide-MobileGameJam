@@ -16,15 +16,18 @@ namespace Managers
         private bool isPaused;
         
         [SerializeField] private AudioClip pauseMusic;
+        [SerializeField] private AudioClip loseSound;
+        [SerializeField] private AudioClip winSound;
         
         private void Awake()
         {
             Instance = this;
         }
 
-        public void SetPlayer(Player.Player player)
+        public void StartGame(Player.Player player)
         {
             Player = player;
+            UpgradeManager.Instance.ShowUpgradePanel();
         }
         
         public bool TogglePause()
@@ -34,12 +37,12 @@ namespace Managers
             if (isPaused)
             {
                 Time.timeScale = 0;
-                StartCoroutine(SoundManager.Instance.FadeToPauseMusic(pauseMusic));
+                SoundManager.Instance.PlayPauseMusic(pauseMusic);
             }
             else
             {
                 Time.timeScale = 1;
-                StartCoroutine(SoundManager.Instance.FadeToMainMusic());
+                SoundManager.Instance.PlayMainMusic();
             }
             
             return isPaused;
@@ -47,12 +50,14 @@ namespace Managers
 
         public void Win()
         {
+            SoundManager.Instance.PlaySoundMuteOther(winSound);
             Time.timeScale = 0;
             OnWin?.Invoke();
         }
         
         public void Lose()
         {
+            SoundManager.Instance.PlaySoundMuteOther(loseSound);
             Time.timeScale = 0;
             OnLose?.Invoke();
         }

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fcc4ec46c011fc4894af18d2d8ff6cf, type: 3}
+  m_Name: SurvivorVampire2
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeName: Survivor Vampire
+  description: Gain health when you kill enemies
+  icon: {fileID: 925940085320285123, guid: 3d312a9a87429394b9e664609af66823, type: 3}
+  damage: 0
+  cooldown: 0
+  range: 0
+  speed: 0
+  multiplier: 0.1
+  prefab: {fileID: 2416563302656866589, guid: b26e937963b12d64e97cfa5ceba62ca0, type: 3}
+  level: 2

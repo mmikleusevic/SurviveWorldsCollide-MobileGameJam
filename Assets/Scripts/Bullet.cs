@@ -1,4 +1,5 @@
 using DefaultNamespace;
+using Extensions;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -10,9 +11,7 @@ public class Bullet : MonoBehaviour
         if (other.gameObject.TryGetComponent(out PlayerHealth health))
         {
             health.TakeDamage(damage);
-            
-            gameObject.SetActive(false);
-
+            gameObject.ReturnObjectToPool();
         }
     }
 }

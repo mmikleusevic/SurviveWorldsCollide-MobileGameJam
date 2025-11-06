@@ -15,122 +15,16 @@ MonoBehaviour:
   waves:
   - waveNumber: 1
     waveTimer: 10
-    spownInterval: 1.7
-    enemyCount: 6
+    spownInterval: 2
+    enemyCount: 5
     enemyType:
-    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-    bossType: {fileID: 0}
+    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
     waveMusic: {fileID: 8300000, guid: 2735e9649b89dda4b95fe0e09b3ce50f, type: 3}
   - waveNumber: 2
-    waveTimer: 20
-    spownInterval: 1.5
-    enemyCount: 12
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    bossType: {fileID: 0}
-    waveMusic: {fileID: 8300000, guid: 2735e9649b89dda4b95fe0e09b3ce50f, type: 3}
-  - waveNumber: 3
-    waveTimer: 20
+    waveTimer: 10
     spownInterval: 1
-    enemyCount: 19
+    enemyCount: 22
     enemyType:
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    bossType: {fileID: 0}
+    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
+    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
     waveMusic: {fileID: 8300000, guid: 2735e9649b89dda4b95fe0e09b3ce50f, type: 3}
-  - waveNumber: 4
-    waveTimer: 20
-    spownInterval: 0.2
-    enemyCount: 40
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-    bossType: {fileID: 7663067125747753304, guid: eda568e777d238943a423b31918c163d, type: 3}
-    waveMusic: {fileID: 8300000, guid: 6b87e7ec26a75844a841c412038b461f, type: 3}
-  - waveNumber: 5
-    waveTimer: 30
-    spownInterval: 0.5
-    enemyCount: 50
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
-    bossType: {fileID: 0}
-    waveMusic: {fileID: 8300000, guid: 6b87e7ec26a75844a841c412038b461f, type: 3}
-  - waveNumber: 6
-    waveTimer: 30
-    spownInterval: 0.3
-    enemyCount: 75
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
-    bossType: {fileID: 0}
-    waveMusic: {fileID: 8300000, guid: 6b87e7ec26a75844a841c412038b461f, type: 3}
-  - waveNumber: 7
-    waveTimer: 40
-    spownInterval: 0.05
-    enemyCount: 50
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
-    bossType: {fileID: 0}
-    waveMusic: {fileID: 8300000, guid: 6b87e7ec26a75844a841c412038b461f, type: 3}
-  - waveNumber: 8
-    waveTimer: 40
-    spownInterval: 0.2
-    enemyCount: 200
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
-    bossType: {fileID: 0}
-    waveMusic: {fileID: 8300000, guid: 0396649fbfe0ea34d9b940ff3b909f3d, type: 3}
-  - waveNumber: 9
-    waveTimer: 30
-    spownInterval: 0.01
-    enemyCount: 100
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
-    bossType: {fileID: 0}
-    waveMusic: {fileID: 8300000, guid: 0396649fbfe0ea34d9b940ff3b909f3d, type: 3}
-  - waveNumber: 10
-    waveTimer: 30
-    spownInterval: 0.01
-    enemyCount: 200
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
-    bossType: {fileID: 0}
-    waveMusic: {fileID: 8300000, guid: 0396649fbfe0ea34d9b940ff3b909f3d, type: 3}
-  - waveNumber: 11
-    waveTimer: 60
-    spownInterval: 0.01
-    enemyCount: 5000
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
-    bossType: {fileID: 0}
-    waveMusic: {fileID: 8300000, guid: 9c3f5ef2ae5dc334b92af263e239dbe4, type: 3}
-  - waveNumber: 12
-    waveTimer: 60
-    spownInterval: 0.005
-    enemyCount: 10000
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    - {fileID: 6321831423879921275, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
-    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
-    bossType: {fileID: 7663067125747753304, guid: eda568e777d238943a423b31918c163d, type: 3}
-    waveMusic: {fileID: 8300000, guid: 9c3f5ef2ae5dc334b92af263e239dbe4, type: 3}

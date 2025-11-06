@@ -13,7 +13,7 @@ public class ShieldPickup : MonoBehaviour
         {
             player.AddShield(shieldPrefab);
             SoundManager.Instance.PlaySfx(shieldSound);
-            Destroy(gameObject);
+            gameObject.ReturnObjectToPool();
         }
     }
 }

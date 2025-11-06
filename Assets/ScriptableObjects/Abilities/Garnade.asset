@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fcc4ec46c011fc4894af18d2d8ff6cf, type: 3}
+  m_Name: Garnade
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeName: Garnade
+  description: Throw them at the enemies and it will explode
+  level: 1
+  icon: {fileID: -8565178900312431392, guid: 5d734d59a2ac9d64a8622aaa308e4631, type: 3}
+  damage: 100
+  cooldown: 1
+  range: 5
+  speed: 3
+  multiplier: 0
+  prefab: {fileID: 7741740442707614636, guid: aed3c7dbc737d9645892a01cedeb9626, type: 3}
+  sound: {fileID: 8300000, guid: 1dc1ed52c745e4a439e9c2afc4355545, type: 3}

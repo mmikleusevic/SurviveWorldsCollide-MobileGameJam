@@ -16,7 +16,7 @@ namespace UI
 
         private void OnDisable()
         {
-            if (playerHealth) playerHealth.OnHealthChanged += UpdateBar;
+            if (playerHealth) playerHealth.OnHealthChanged -= UpdateBar;
         }
     
         private void UpdateBar(float current, float max)
