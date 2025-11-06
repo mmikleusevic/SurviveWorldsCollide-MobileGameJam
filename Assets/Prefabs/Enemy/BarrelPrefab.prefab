@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyAttack
   enemyCollider: {fileID: 7984400638918790523}
-  attackDamage: 10
+  attackDamage: 7
   attackSpeed: 1
 --- !u!58 &7984400638918790523
 CircleCollider2D:
@@ -258,7 +258,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1149f162309505742a2898d29d3d55d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 10
+  maxHealth: 20
   hitFlash: {fileID: 3054659585978885269}
   experiencePoints: 10
   experiencePickupPrefab: {fileID: 3403292858110045324, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}

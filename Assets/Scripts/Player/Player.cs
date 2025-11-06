@@ -13,9 +13,15 @@ namespace Player
         
         [field: SerializeField] public PlayerController PlayerController { get; private set; }
         private GameObject shield;
+
+        [SerializeField] private UpgradeData alphaSpirit;
         
         private void Start()
         {
+            Ability newAbility = Instantiate(alphaSpirit.prefab, transform);
+            newAbility.Initialize(alphaSpirit);
+            AbilityTracker.AddAbility(alphaSpirit, newAbility.gameObject);
+            
             GameManager.Instance.StartGame(this);
         }
 

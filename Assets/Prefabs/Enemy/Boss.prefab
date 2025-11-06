@@ -252,7 +252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 466762376c23451584f89c368d933846, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.Enemys.BossHealth
-  maxHealth: 100
+  maxHealth: 1500
   hitFlash: {fileID: 1987162099187037132}
   experiencePoints: 1
   experiencePickupPrefab: {fileID: 3403292858110045324, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
@@ -305,7 +305,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.HitFlash
   spriteRenderer: {fileID: 7126585426091120920}
-  flashColor: {r: 0, g: 0, b: 0, a: 0}
+  flashColor: {r: 0, g: 0, b: 0, a: 1}
   flashDuration: 0.1
 --- !u!58 &403077135571114154
 CircleCollider2D:

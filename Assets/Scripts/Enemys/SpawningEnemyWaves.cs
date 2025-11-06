@@ -10,11 +10,7 @@ public class SpawningEnemyWaves : MonoBehaviour
     private float timeBetweenWaves;
     private int waveIndex = 0;
     private bool startNextWave = true;
-
-    [SerializeField] private GameObject barrelEnemyPrefab;
-    [SerializeField] private GameObject robotEnemyPrefab;
-    [SerializeField] private GameObject tankerEnemy;
-    [SerializeField] private GameObject birdEnemy;
+    
     [SerializeField] private TMP_Text waveTimerText;
 
     private void Start()

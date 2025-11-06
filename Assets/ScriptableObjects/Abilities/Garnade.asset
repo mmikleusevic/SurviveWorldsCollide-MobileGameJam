@@ -16,10 +16,11 @@ MonoBehaviour:
   description: Throw them at the enemies and it will explode
   level: 1
   icon: {fileID: -8565178900312431392, guid: 5d734d59a2ac9d64a8622aaa308e4631, type: 3}
-  damage: 100
+  damage: 10
   cooldown: 1
   range: 5
   speed: 3
+  soundTimerMax: 0
   multiplier: 0
   prefab: {fileID: 7741740442707614636, guid: aed3c7dbc737d9645892a01cedeb9626, type: 3}
   sound: {fileID: 8300000, guid: 1dc1ed52c745e4a439e9c2afc4355545, type: 3}

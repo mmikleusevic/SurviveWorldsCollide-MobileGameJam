@@ -16,10 +16,10 @@ MonoBehaviour:
   description: Revolves around the player and damages enemies on impact
   level: 3
   icon: {fileID: -1108336457769115316, guid: 859f03328a9156543b6addf5ad42903f, type: 3}
-  damage: 60
+  damage: 30
   cooldown: 0
   range: 0
-  speed: 240
+  speed: 360
   soundTimerMax: 1
   multiplier: 0
   prefab: {fileID: 6651627557980784268, guid: 6d4096f577c6c464089736aecad2276c, type: 3}

@@ -16,8 +16,8 @@ MonoBehaviour:
   description: Create an aura around the player that damages anyone who enters it
   level: 2
   icon: {fileID: -5015819438415092520, guid: d9e17d1c2cae24240a044c54513f9a97, type: 3}
-  damage: 20
-  cooldown: 1
+  damage: 10
+  cooldown: 0.66
   range: 0
   speed: 1.5
   soundTimerMax: 2

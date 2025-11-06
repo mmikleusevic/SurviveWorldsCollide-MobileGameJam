@@ -16,7 +16,7 @@ MonoBehaviour:
   description: Revolves around the player and damages enemies on impact
   level: 1
   icon: {fileID: -1108336457769115316, guid: 859f03328a9156543b6addf5ad42903f, type: 3}
-  damage: 20
+  damage: 10
   cooldown: 0
   range: 2
   speed: 90

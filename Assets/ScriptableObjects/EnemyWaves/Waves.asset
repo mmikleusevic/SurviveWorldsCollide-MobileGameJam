@@ -22,42 +22,46 @@ MonoBehaviour:
     bossType: {fileID: 0}
     waveMusic: {fileID: 8300000, guid: 2735e9649b89dda4b95fe0e09b3ce50f, type: 3}
   - waveNumber: 2
-    waveTimer: 15
-    spownInterval: 1.5
-    enemyCount: 12
+    waveTimer: 10
+    spownInterval: 0.5
+    enemyCount: 19
     enemyType:
-    - {fileID: 7569981478503962308, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
+    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
     bossType: {fileID: 0}
     waveMusic: {fileID: 8300000, guid: 2735e9649b89dda4b95fe0e09b3ce50f, type: 3}
   - waveNumber: 3
-    waveTimer: 20
-    spownInterval: 1.5
-    enemyCount: 12
-    enemyType:
-    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
-    bossType: {fileID: 0}
-    waveMusic: {fileID: 8300000, guid: 2735e9649b89dda4b95fe0e09b3ce50f, type: 3}
-  - waveNumber: 4
-    waveTimer: 10
-    spownInterval: 0.01
-    enemyCount: 20
-    enemyType:
-    - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-    bossType: {fileID: 0}
-    waveMusic: {fileID: 8300000, guid: 6b87e7ec26a75844a841c412038b461f, type: 3}
-  - waveNumber: 5
-    waveTimer: 30
-    spownInterval: 0.4
+    waveTimer: 15
+    spownInterval: 0.2
     enemyCount: 40
     enemyType:
     - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
-    bossType: {fileID: 3885385699599139489, guid: 79a5af6f86b353043a11df5c8f1e9149, type: 3}
+    - {fileID: 7569981478503962308, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
+    bossType: {fileID: 0}
+    waveMusic: {fileID: 8300000, guid: 2735e9649b89dda4b95fe0e09b3ce50f, type: 3}
+  - waveNumber: 4
+    waveTimer: 15
+    spownInterval: 0.2
+    enemyCount: 20
+    enemyType:
+    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
+    - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
+    bossType: {fileID: 0}
+    waveMusic: {fileID: 8300000, guid: 6b87e7ec26a75844a841c412038b461f, type: 3}
+  - waveNumber: 5
+    waveTimer: 15
+    spownInterval: 0.2
+    enemyCount: 30
+    enemyType:
+    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
+    - {fileID: 7569981478503962308, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
+    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
+    - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
+    bossType: {fileID: 0}
     waveMusic: {fileID: 8300000, guid: 6b87e7ec26a75844a841c412038b461f, type: 3}
   - waveNumber: 6
-    waveTimer: 30
+    waveTimer: 15
     spownInterval: 0.1
-    enemyCount: 200
+    enemyCount: 100
     enemyType:
     - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
     - {fileID: 7569981478503962308, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
@@ -67,8 +71,8 @@ MonoBehaviour:
     waveMusic: {fileID: 8300000, guid: 0396649fbfe0ea34d9b940ff3b909f3d, type: 3}
   - waveNumber: 7
     waveTimer: 20
-    spownInterval: 0.02
-    enemyCount: 200
+    spownInterval: 0.05
+    enemyCount: 400
     enemyType:
     - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
     - {fileID: 7569981478503962308, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
@@ -77,9 +81,9 @@ MonoBehaviour:
     bossType: {fileID: 0}
     waveMusic: {fileID: 8300000, guid: 0396649fbfe0ea34d9b940ff3b909f3d, type: 3}
   - waveNumber: 8
-    waveTimer: 40
-    spownInterval: 0.02
-    enemyCount: 1000
+    waveTimer: 10
+    spownInterval: 0.01
+    enemyCount: 800
     enemyType:
     - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
     - {fileID: 7569981478503962308, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
@@ -88,9 +92,9 @@ MonoBehaviour:
     bossType: {fileID: 0}
     waveMusic: {fileID: 8300000, guid: 9c3f5ef2ae5dc334b92af263e239dbe4, type: 3}
   - waveNumber: 9
-    waveTimer: 60
+    waveTimer: 30
     spownInterval: 0.01
-    enemyCount: 5000
+    enemyCount: 2900
     enemyType:
     - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
     - {fileID: 7569981478503962308, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
@@ -98,14 +102,14 @@ MonoBehaviour:
     - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
     bossType: {fileID: 0}
     waveMusic: {fileID: 8300000, guid: 9c3f5ef2ae5dc334b92af263e239dbe4, type: 3}
-  - waveNumber: 10
+  - waveNumber: 9
     waveTimer: 999
-    spownInterval: 0.03
+    spownInterval: 0.02
     enemyCount: 5000
     enemyType:
     - {fileID: 6321831423879921275, guid: 62034d8d9b2b48343af0814e6739f593, type: 3}
     - {fileID: 7569981478503962308, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
     - {fileID: 6321831423879921275, guid: 0bfbe6ef460c0f342a91dec552d92a22, type: 3}
     - {fileID: 263676235657886340, guid: 3829f8e12b726eb4e97d361faae263d0, type: 3}
-    bossType: {fileID: 7663067125747753304, guid: eda568e777d238943a423b31918c163d, type: 3}
+    bossType: {fileID: 3885385699599139489, guid: 79a5af6f86b353043a11df5c8f1e9149, type: 3}
     waveMusic: {fileID: 8300000, guid: 0ee4a0d178a52de46b0daa6994a064ae, type: 3}

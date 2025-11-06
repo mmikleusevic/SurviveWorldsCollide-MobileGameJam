@@ -17,7 +17,7 @@ MonoBehaviour:
     impact
   level: 2
   icon: {fileID: 715072942804344770, guid: 2c3bc884898ead84f9d0a08af13a7bd4, type: 3}
-  damage: 50
+  damage: 20
   cooldown: 0.66
   range: 5
   speed: 5

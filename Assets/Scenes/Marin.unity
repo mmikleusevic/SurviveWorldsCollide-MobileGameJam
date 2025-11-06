@@ -2438,8 +2438,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExperienceSystem
   levelUpSound: {fileID: 8300000, guid: 3f58b3e7d2c387941985f119bb155e3b, type: 3}
-  baseExperienceToLevel: 100
-  xpGrowthRate: 1.5
+  baseExperienceToLevel: 30
+  xpGrowthRate: 2.3
 --- !u!4 &1345221494
 Transform:
   m_ObjectHideFlags: 0
@@ -2735,7 +2735,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8f088124f150fd64cab3b162d688bdbe, type: 2}
   - {fileID: 11400000, guid: 3990a03d9fadfeb47a95369619b56276, type: 2}
   - {fileID: 11400000, guid: ae5d54b951004b148a3a094a68c06694, type: 2}
-  - {fileID: 11400000, guid: c19313c8773f281439646c037a148dff, type: 2}
   - {fileID: 11400000, guid: 05dc32f57972f3846a8687d36d149f0f, type: 2}
   - {fileID: 11400000, guid: e47a86cd131a92a45b0bfdef570fe426, type: 2}
   - {fileID: 11400000, guid: 23b64a707dc2bf64ebcdd477a9c2670e, type: 2}
@@ -3026,6 +3025,10 @@ PrefabInstance:
       propertyPath: waveTimerText
       value: 
       objectReference: {fileID: 1307427318}
+    - target: {fileID: 5575999709968766, guid: cdd6842aad0ab2f44b356e1996b3d478, type: 3}
+      propertyPath: barrelEnemyPrefab
+      value: 
+      objectReference: {fileID: 7569981478503962308, guid: 0b487a1421ac8bf48920d6bab443d62c, type: 3}
     - target: {fileID: 311215207706214141, guid: cdd6842aad0ab2f44b356e1996b3d478, type: 3}
       propertyPath: m_Name
       value: EnemyWaveManager
@@ -1899418,34 +1899421,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7798020769640076646, guid: 796129642f40b874286cbf2d78453515, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
+    - target: {fileID: 8236076211095684088, guid: 796129642f40b874286cbf2d78453515, type: 3}
+      propertyPath: deadZone
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 8236076211095684088, guid: 796129642f40b874286cbf2d78453515, type: 3}
-      propertyPath: moveSpeed
-      value: 3
+      propertyPath: joystickRadius
+      value: 150
       objectReference: {fileID: 0}
-    - target: {fileID: 8277936453419659562, guid: 796129642f40b874286cbf2d78453515, type: 3}
-      propertyPath: playerDeadSound
-      value: 
-      objectReference: {fileID: 8300000, guid: 7fc11c356d33d95449bde15d45ce2985, type: 3}
-    - target: {fileID: 8277936453419659562, guid: 796129642f40b874286cbf2d78453515, type: 3}
-      propertyPath: shieldBreakSound
-      value: 
-      objectReference: {fileID: 8300000, guid: be52d253761612444a94eb0661eba8da, type: 3}
-    - target: {fileID: 8277936453419659562, guid: 796129642f40b874286cbf2d78453515, type: 3}
-      propertyPath: playerHitSounds.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8277936453419659562, guid: 796129642f40b874286cbf2d78453515, type: 3}
-      propertyPath: 'playerHitSounds.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8300000, guid: cf6222264b071a64480470b51b696c7b, type: 3}
-    - target: {fileID: 8277936453419659562, guid: 796129642f40b874286cbf2d78453515, type: 3}
-      propertyPath: 'playerHitSounds.Array.data[1]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 1b92ed70c5bd5434b88b861a070a1998, type: 3}
     - target: {fileID: 8775325951795725189, guid: 796129642f40b874286cbf2d78453515, type: 3}
       propertyPath: m_Name
       value: Player

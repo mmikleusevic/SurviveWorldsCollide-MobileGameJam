@@ -66,10 +66,7 @@ public class MainMenuUI : MonoBehaviour
         SoundManager.Instance.PlaySfx(quitSound);
         
         yield return new WaitForSeconds(1f);
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
+
         Application.Quit();
-#endif
     }
 }
