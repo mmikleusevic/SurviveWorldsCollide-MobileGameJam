@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3300222345471926843}
   - component: {fileID: 1634756176358918985}
   - component: {fileID: 742729914911483748}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: GarnadeProjectile2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

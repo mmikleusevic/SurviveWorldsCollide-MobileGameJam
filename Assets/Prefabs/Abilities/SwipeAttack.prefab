@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6880269409348382263}
   - component: {fileID: 1450758946636447707}
   - component: {fileID: 6233389733608091102}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: SwipeAttack
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8013366118799087308}
   - component: {fileID: 8745052709981882250}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: NerfThis
   m_TagString: Untagged
   m_Icon: {fileID: 0}

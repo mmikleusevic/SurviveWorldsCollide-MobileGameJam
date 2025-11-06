@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7020332202620033010}
   - component: {fileID: 2416563302656866589}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: VampireSurvivor
   m_TagString: Untagged
   m_Icon: {fileID: 0}

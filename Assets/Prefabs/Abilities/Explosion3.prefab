@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4812038261985078405}
   - component: {fileID: 909455272689756552}
   - component: {fileID: 6161224457066735137}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Explosion3
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6170969199743533474}
   - component: {fileID: 5525750482566873475}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: AlphaSpirit
   m_TagString: Untagged
   m_Icon: {fileID: 0}

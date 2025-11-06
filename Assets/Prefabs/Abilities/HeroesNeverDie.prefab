@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8869660185925537183}
   - component: {fileID: 316170649417383809}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: HeroesNeverDie
   m_TagString: Untagged
   m_Icon: {fileID: 0}

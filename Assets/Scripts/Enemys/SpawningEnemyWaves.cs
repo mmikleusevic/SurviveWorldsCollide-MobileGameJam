@@ -81,9 +81,9 @@ public class SpawningEnemyWaves : MonoBehaviour
 
         SoundManager.Instance.PlayMusic(wave.waveMusic);
         
-        if(wave.bossType != null)
+        if(wave.bossType)
         {
-            GameObject boss = wave.bossType.GetPooledEnemy();
+            GameObject boss = wave.bossType.GetEnemyPooled();
             boss.transform.position = GetEnemyPosition();
             yield return new WaitForSeconds(wave.spownInterval);
         }
