@@ -24,7 +24,9 @@ public class EnemyRangeBullet : MonoBehaviour
     private IEnumerator DeactivateBulletAfterDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
+        //gameObject.GetComponent<EnemyRangeBullet>().enabled = false;
         gameObject.SetActive(false);
+
     }
 
 }

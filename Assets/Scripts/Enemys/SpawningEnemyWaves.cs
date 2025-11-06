@@ -64,6 +64,8 @@ public class SpawningEnemyWaves : MonoBehaviour
 
     private void SpawnEnemies() {
         startNextWave = false;
+        
+
         StartCoroutine(OneByOneSpown());
         
     }
@@ -73,6 +75,13 @@ public class SpawningEnemyWaves : MonoBehaviour
 
         StartCoroutine(SoundManager.Instance.PlayMusic(wave.waveMusic));
         
+        if(wave.bossType != null)
+        {
+            GameObject boss = wave.bossType.GetPooledEnemy();
+            boss.transform.position = GetEnemyPosition();
+            yield return new WaitForSeconds(wave.spownInterval);
+        }
+
         for (int i = 0; i < wave.enemyCount; i++)
         {
             int index = Random.Range(0, wave.enemyType.Length);
@@ -92,7 +101,7 @@ public class SpawningEnemyWaves : MonoBehaviour
         if (!player) return Vector3.zero;
         
         Vector3 playerPosition = player.transform.position;
-        float spawnRadius = Random.Range(10, 20);
+        float spawnRadius = Random.Range(7, 10);
         float spownPoint = Random.Range(0, 360);
         float spawnX = playerPosition.x + spawnRadius * Mathf.Cos(spownPoint * Mathf.Deg2Rad);
         float spawnY = playerPosition.y + spawnRadius * Mathf.Sin(spownPoint * Mathf.Deg2Rad);

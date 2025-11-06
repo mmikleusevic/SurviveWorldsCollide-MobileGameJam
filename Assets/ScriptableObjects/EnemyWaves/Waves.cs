@@ -15,5 +15,6 @@ public class Wave
     public int enemyCount;
 
     public GameObject[] enemyType;
+    public GameObject bossType;
     public AudioClip waveMusic;
 }

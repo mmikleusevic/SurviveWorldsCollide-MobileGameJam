@@ -11,6 +11,7 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private ExperiencePickup experiencePickupPrefab;
     [SerializeField] private HealthPickup healPickupPrefab;
     [SerializeField] private int healPackDropChance = 5;
+    [SerializeField] private int xpDropChance = 50;
     [SerializeField] private bool isEnemyDead = false;
     [SerializeField] private Animator animator;
     [SerializeField] private AudioClip deathAudio;
@@ -66,7 +67,7 @@ public class EnemyHealth : MonoBehaviour
         {
             Instantiate(healPickupPrefab, transform.position, Quaternion.identity);
         }
-        else
+        else if(randomChance < xpDropChance && randomChance>healPackDropChance)
         {
             ExperiencePickup experiencePickup = Instantiate(experiencePickupPrefab, transform.position, Quaternion.identity);
             experiencePickup.Initialize(experiencePoints);

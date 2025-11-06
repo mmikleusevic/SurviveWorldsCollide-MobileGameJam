@@ -311,11 +311,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1149f162309505742a2898d29d3d55d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 10
+  maxHealth: 100
   experiencePoints: 50
   experiencePickupPrefab: {fileID: 3403292858110045324, guid: e71c8b405b199a2428eb9f5f659b28ff, type: 3}
   healPickupPrefab: {fileID: 3186921665774462274, guid: b7aeda4d5c1c8ca4a91843e77fc3b078, type: 3}
   healPackDropChance: 5
+  xpDropChance: 50
   isEnemyDead: 0
   animator: {fileID: 5699005451890858033}
   deathAudio: {fileID: 8300000, guid: 2257b1177aa5794479e575523f5fe67b, type: 3}

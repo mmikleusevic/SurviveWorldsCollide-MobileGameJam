@@ -10,7 +10,9 @@ public class Bullet : MonoBehaviour
         if (other.gameObject.TryGetComponent(out PlayerHealth health))
         {
             health.TakeDamage(damage);
+            
             gameObject.SetActive(false);
+
         }
     }
 }
