@@ -64,5 +64,11 @@ namespace DefaultNamespace
             
             OnHealthChanged?.Invoke(currentHealth, maxHealth);
         }
+
+        public void MultiplyMaxHP(float multiplier)
+        {
+            maxHealth *= multiplier;
+            OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        }
     }
 }
