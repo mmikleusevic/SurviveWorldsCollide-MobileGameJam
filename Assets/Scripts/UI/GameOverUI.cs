@@ -67,7 +67,10 @@ public class GameOverUI : MonoBehaviour
 
     private void BackToMainMenu()
     {
+        GameManager.Instance.TogglePause();
+        
         SoundManager.Instance.PlayConfirmSound();
+        
         LevelManager.Instance.LoadSceneByName("MainMenu");
     }
 }
